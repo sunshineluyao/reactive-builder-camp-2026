@@ -19,6 +19,8 @@ Sunshine · Sunshine Swarm Superintelligence (3S) Lab · Reactive Builder Camp 2
 
 2026 年 11 月 27 日完成六次测试网签名。0.9990 的对照报价只产生源链记录。0.9930 的测试报价触发了 Lasna 的回调请求，Base Sepolia 记下一条预警。签名时没有行情，模型暂缓评分。事后用事件前已收盘的 Bitstamp、Coinbase 和币安行情重放，冻结模型建议**继续观察**。对 208 次后续记录完整的历史越界，模型升级了 200 次，其中 10 次随后仅短暂偏离。3 次持续偏离被分为观察，另 1 次暂缓判断。
 
+价格缺失时，值班人可以请求独立核查，写下判断理由，并把行情时间和三笔回执一起交给接班人。三名 AI 复核者各自操作工作台，又回来复测了两轮。[查看五个历史案例与修复记录](track3/evidence/ai-review/README.zh-CN.md)
+
 [从报价到人工复核的完整流程图](track3/README.md#从报价到人工复核) · [手机竖版封面](track3/visual/hero/mobile.zh-CN.svg)
 
 <details>

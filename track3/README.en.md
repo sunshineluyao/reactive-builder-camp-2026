@@ -157,6 +157,10 @@ Start the local server above, then open <http://localhost:8080/site/?lang=en> in
 
 Record the deployed addresses first. The console looks for `QuoteRouted` and `PriceDeviation` with the same source transaction hash and can export `public-run.json`. Search Reactscan for the source transaction to follow progress. **Download deployment record** saves all six signing hashes before the callback arrives. Reconnect the same account to check existing transactions. [Official callback proxies](https://dev.reactive.network/origins-and-destinations) · [Reactscan guide](https://dev.reactive.network/reactscan)
 
+## Test the treasury reviewer
+
+Signing-time, archived and synthetic evidence each keep their own decision in the open page. Choose monitoring, escalation or independent verification, then download a handoff with your reason and receipts. With Python Playwright and Chromium installed, run `python3 tests/review_workflow.py` in this directory to test the workflow offline. [AI review and sample handoffs](evidence/ai-review/README.md)
+
 ## Automated review and public evidence
 
 Use the included deployment record with the commands below to check all six signatures. The watcher verifies the wallet, contract and call at each step, finds the Lasna and Base records for the same source event, and runs off-chain triage once the receipts match.

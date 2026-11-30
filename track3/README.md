@@ -157,6 +157,10 @@ node --test tests/wallet.test.js
 
 先记录部署地址，再查运行交易。工作台按同一源交易哈希查找 `QuoteRouted` 和 `PriceDeviation`，可导出 `public-run.json`。在 Reactscan 搜索源交易可看到执行与回调的进展。页面的「下载部署记录」可在目标回调到达前保存六笔签名哈希。重新连接同一账户后可继续核对已提交的交易。[官方回调代理列表](https://dev.reactive.network/origins-and-destinations) · [Reactscan 追踪指南](https://dev.reactive.network/reactscan)
 
+## 复测值班工作台
+
+签名时、历史行情和模拟行情分别保存本次浏览中的决定。可选择观察、升级或请求独立核查，再下载含理由和回执的交接记录。安装 Python Playwright 及 Chromium 后，在本目录运行 `python3 tests/review_workflow.py`，可离线复测上述操作。[AI 复核与交接示例](evidence/ai-review/README.zh-CN.md)
+
 ## 自动复核与公开证据
 
 复查本项目的六次签名时，使用随附的公开部署记录运行下面两条命令。监听器核对每一步的钱包、合约和调用，查找同一源事件在 Lasna 与 Base 的记录，并在三份回执匹配后执行链下复核。

@@ -13,7 +13,7 @@ Wallet-free GitHub proof page
 https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.md
 
 Interactive reviewer
-https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/e3793927f18683f811bf17db4ec07589045ea14d/track3/review/index.html?lang=en
+https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/review/index.html?lang=en
 
 Ethereum Sepolia · QuoteSource (11155111)
 0x738f50d330f3dab04e88c3e30127d2a749b10940
@@ -35,3 +35,6 @@ https://sepolia.basescan.org/tx/0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885e
 
 Observed market replay and historical comparison
 https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/e3793927f18683f811bf17db4ec07589045ea14d/track3/evidence/market/README.md
+
+AI reviewer findings, five cases and three decision handoffs
+https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/evidence/ai-review/README.md

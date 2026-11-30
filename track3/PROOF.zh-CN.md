@@ -4,7 +4,7 @@
 
 **看到 0.9930 的报价，要通知财库吗？** Base 写入一条告警。签名时没有足够行情，模型暂缓评分。回溯同一时点的真实行情后，模型建议**继续观察**。报价由测试合约模拟，三笔交易均在公开测试网完成。
 
-[观看 2 分 30 秒参赛录像](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@e3793927f18683f811bf17db4ec07589045ea14d/track3/video/public/demo.mp4) · [打开交互核验页](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/e3793927f18683f811bf17db4ec07589045ea14d/track3/review/index.html?lang=zh)
+[观看 2 分 30 秒参赛录像](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@e3793927f18683f811bf17db4ec07589045ea14d/track3/video/public/demo.mp4) · [打开交互核验页](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/review/index.html?lang=zh)
 
 | 2026 年 11 月 27 日（UTC） | 链上发生了什么 | 回执 |
 |---|---|---|
@@ -29,6 +29,14 @@
 如果财库无法承受漏报，这也有理由。模型在本例中建议观察。在历史对照中，模型对 3 次持续偏离建议观察，对另 1 次暂缓判断。人可以独立决定是否升级。
 
 </details>
+
+<details><summary><strong>我会先请求独立核查。</strong></summary>
+
+切换到“签名时可用的证据”。当时缺少 USDC/USD、USDT/USD 及此前交易对的收盘记录。选择“请求独立核查”，就能把缺失项、价格时间范围、判断理由和三笔回执一起下载给接班人。切回历史行情时可以另作决定。
+
+</details>
+
+[查看 AI 复核记录和三份交接示例](evidence/ai-review/README.zh-CN.md)
 
 [带时间戳的模型输入](evidence/market/public-context.json) · [运行输出](evidence/market/public-assessment.json) · [比较模型与两种简单策略](evidence/market/README.zh-CN.md)
 

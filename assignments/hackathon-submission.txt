@@ -13,7 +13,7 @@ GitHub 免钱包复核页
 https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.zh-CN.md
 
 交互复核页
-https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/e3793927f18683f811bf17db4ec07589045ea14d/track3/review/index.html?lang=zh
+https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/review/index.html?lang=zh
 
 Ethereum Sepolia · QuoteSource (11155111)
 0x738f50d330f3dab04e88c3e30127d2a749b10940
@@ -35,3 +35,6 @@ https://sepolia.basescan.org/tx/0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885e
 
 真实行情与历史对照
 https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/e3793927f18683f811bf17db4ec07589045ea14d/track3/evidence/market/README.zh-CN.md
+
+AI 复核报告、五个案例与三份交接记录
+https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/evidence/ai-review/README.zh-CN.md

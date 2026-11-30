@@ -19,6 +19,8 @@ When a simulated USDC/USDT quote moves more than 0.5% from parity, a contract on
 
 On November 27, 2026, Sunshine signed six testnet transactions. The 0.9990 control quote stayed on the source chain. The 0.9930 quote triggered one alert on Base. The original run withheld its score. When replayed with independently archived Bitstamp, Coinbase and Binance prices from before the event, the frozen model recommended **continue observing**. On 208 historical crossings with complete follow-up, the model referred 200 cases, including 10 short-lived moves. It assigned three persistent moves to observation and withheld judgment on one more.
 
+When a reference price is missing, the reviewer can request an independent check and hand the next shift a record of the decision, price timestamps and three receipts. Three AI reviewers exercised the desk and returned for two retests. [See their five historical cases and the fixes](track3/evidence/ai-review/README.md)
+
 [Follow the quote into human review](track3/README.en.md#from-quote-to-human-review) · [Portrait cover for phones](track3/visual/hero/mobile.svg)
 
 <details>
