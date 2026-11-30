@@ -135,7 +135,7 @@
     return context;
   }
 
-  const api = Object.freeze({assess, demoContext, modelVersion: model.version, schema: SCHEMA});
+  const api = Object.freeze({assess, demoContext, validSource, modelVersion: model.version, schema: SCHEMA});
   root.StablecoinAI = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(globalThis);

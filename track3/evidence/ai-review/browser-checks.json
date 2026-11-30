@@ -1,0 +1,546 @@
+{
+  "environment": "Local Chromium on the published application files. RPC responses in these checks were mocked. The browser regression suite contains the repeatable core workflows.",
+  "testedFileSha256": {
+    "app.js": "87d2501e7e05651a4ea42769f2f907bf675a6c68159531590a467abe0cd65833",
+    "handoff.js": "1d9acbc1b45d4570b7228e78f870e06e63f6aa10f26688a984100a813b9c7a57",
+    "index.html": "79d34fc9b9dcfc4067dbc238e0f09a8f398fbcdad6f2f3ab578f189de00b683e",
+    "style.css": "795ec7349d87f26b70aeb1f9811ce53383f76e5de58d85bd2bace068f993f027",
+    "strings.js": "268b089bb5bb26b960bbcb8accdc1578632dc199c12e659be1dd148b750cb5dd"
+  },
+  "browserWorkflowChecks": [
+    {
+      "test": "early decision before archive bound to absent and unverified",
+      "pass": true
+    },
+    {
+      "test": "archive arrival preserves earlier chosen context/action",
+      "pass": true
+    },
+    {
+      "test": "explicit archive switch clears prior decision",
+      "pass": true
+    },
+    {
+      "test": "import foreign evidence binding",
+      "pass": true
+    },
+    {
+      "test": "foreign quotes never presented as matching inputs",
+      "pass": true
+    },
+    {
+      "test": "import old evidence binding",
+      "pass": true
+    },
+    {
+      "test": "import future evidence binding",
+      "pass": true
+    },
+    {
+      "test": "import badurl evidence binding",
+      "pass": true
+    },
+    {
+      "test": "import valid evidence binding",
+      "pass": true
+    },
+    {
+      "test": "return to matching imported context restores only its original choice",
+      "pass": true
+    },
+    {
+      "test": "refresh no stale prior imported choice",
+      "pass": true
+    },
+    {
+      "test": "imported new manifest resets note",
+      "pass": true
+    },
+    {
+      "test": "local source carries local ID mode and context",
+      "pass": true
+    },
+    {
+      "test": "pending live check exports offline",
+      "pass": true
+    },
+    {
+      "test": "mock canonical upgrade preserves reviewer choice and recorded time",
+      "pass": true
+    },
+    {
+      "test": "all nine mock canonical chain reads",
+      "pass": true
+    },
+    {
+      "test": "mock canonical block mismatch exports offline",
+      "pass": true
+    },
+    {
+      "test": "independently matching canonical reorg never relabels historic snapshot",
+      "pass": true
+    },
+    {
+      "test": "failure of explicit public source requires offline fallback",
+      "pass": true
+    },
+    {
+      "test": "public fallback keeps saved receipt flag",
+      "pass": true
+    },
+    {
+      "test": "late canonical result never relabels replacement alert",
+      "pass": true
+    },
+    {
+      "test": "en default public saved trace with archive",
+      "pass": true
+    },
+    {
+      "test": "en market observe download identity",
+      "pass": true
+    },
+    {
+      "test": "en market observe UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "en market input values",
+      "pass": true
+    },
+    {
+      "test": "en market input sources",
+      "pass": true
+    },
+    {
+      "test": "en market history aged to event",
+      "pass": true
+    },
+    {
+      "test": "en market verify download identity",
+      "pass": true
+    },
+    {
+      "test": "en market verify UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "en market input values",
+      "pass": true
+    },
+    {
+      "test": "en market input sources",
+      "pass": true
+    },
+    {
+      "test": "en market history aged to event",
+      "pass": true
+    },
+    {
+      "test": "en absent clears prior choice",
+      "pass": true
+    },
+    {
+      "test": "en absent escalate download identity",
+      "pass": true
+    },
+    {
+      "test": "en absent escalate UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "en corroborated clears prior choice",
+      "pass": true
+    },
+    {
+      "test": "en corroborated observe download identity",
+      "pass": true
+    },
+    {
+      "test": "en corroborated observe UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "en pool-only clears prior choice",
+      "pass": true
+    },
+    {
+      "test": "en pool-only escalate download identity",
+      "pass": true
+    },
+    {
+      "test": "en pool-only escalate UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "en missing clears prior choice",
+      "pass": true
+    },
+    {
+      "test": "en missing verify download identity",
+      "pass": true
+    },
+    {
+      "test": "en missing verify UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "en explicit missing USD and score",
+      "pass": true
+    },
+    {
+      "test": "en localized action and next check",
+      "pass": true
+    },
+    {
+      "test": "en layout 320px",
+      "pass": true
+    },
+    {
+      "test": "en layout 390px",
+      "pass": true
+    },
+    {
+      "test": "en layout 768px",
+      "pass": true
+    },
+    {
+      "test": "en layout 1280px",
+      "pass": true
+    },
+    {
+      "test": "en PDF full receipt transaction hashes",
+      "pass": true
+    },
+    {
+      "test": "en PDF full shared ID",
+      "pass": true
+    },
+    {
+      "test": "en PDF restore detail state",
+      "pass": true
+    },
+    {
+      "test": "en PDF contains reviewer action",
+      "pass": true
+    },
+    {
+      "test": "en PDF includes all four openable trace items",
+      "pass": true
+    },
+    {
+      "test": "zh default public saved trace with archive",
+      "pass": true
+    },
+    {
+      "test": "zh market observe download identity",
+      "pass": true
+    },
+    {
+      "test": "zh market observe UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "zh market input values",
+      "pass": true
+    },
+    {
+      "test": "zh market input sources",
+      "pass": true
+    },
+    {
+      "test": "zh market history aged to event",
+      "pass": true
+    },
+    {
+      "test": "zh market verify download identity",
+      "pass": true
+    },
+    {
+      "test": "zh market verify UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "zh market input values",
+      "pass": true
+    },
+    {
+      "test": "zh market input sources",
+      "pass": true
+    },
+    {
+      "test": "zh market history aged to event",
+      "pass": true
+    },
+    {
+      "test": "zh absent clears prior choice",
+      "pass": true
+    },
+    {
+      "test": "zh absent escalate download identity",
+      "pass": true
+    },
+    {
+      "test": "zh absent escalate UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "zh corroborated clears prior choice",
+      "pass": true
+    },
+    {
+      "test": "zh corroborated observe download identity",
+      "pass": true
+    },
+    {
+      "test": "zh corroborated observe UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "zh pool-only clears prior choice",
+      "pass": true
+    },
+    {
+      "test": "zh pool-only escalate download identity",
+      "pass": true
+    },
+    {
+      "test": "zh pool-only escalate UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "zh missing clears prior choice",
+      "pass": true
+    },
+    {
+      "test": "zh missing verify download identity",
+      "pass": true
+    },
+    {
+      "test": "zh missing verify UI handoff equals downloaded next check",
+      "pass": true
+    },
+    {
+      "test": "zh explicit missing USD and score",
+      "pass": true
+    },
+    {
+      "test": "zh localized action and next check",
+      "pass": true
+    },
+    {
+      "test": "zh layout 320px",
+      "pass": true
+    },
+    {
+      "test": "zh layout 390px",
+      "pass": true
+    },
+    {
+      "test": "zh layout 768px",
+      "pass": true
+    },
+    {
+      "test": "zh layout 1280px",
+      "pass": true
+    },
+    {
+      "test": "zh PDF full receipt transaction hashes",
+      "pass": true
+    },
+    {
+      "test": "zh PDF full shared ID",
+      "pass": true
+    },
+    {
+      "test": "zh PDF restore detail state",
+      "pass": true
+    },
+    {
+      "test": "zh PDF contains reviewer action",
+      "pass": true
+    },
+    {
+      "test": "zh PDF includes all four openable trace items",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix market/observe",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix market/escalate",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix market/verify",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix absent/observe",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix absent/escalate",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix absent/verify",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix corroborated/observe",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix corroborated/escalate",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix corroborated/verify",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix pool-only/observe",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix pool-only/escalate",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix pool-only/verify",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix missing/observe",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix missing/escalate",
+      "pass": true
+    },
+    {
+      "test": "en complete action matrix missing/verify",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix market/observe",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix market/escalate",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix market/verify",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix absent/observe",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix absent/escalate",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix absent/verify",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix corroborated/observe",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix corroborated/escalate",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix corroborated/verify",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix pool-only/observe",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix pool-only/escalate",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix pool-only/verify",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix missing/observe",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix missing/escalate",
+      "pass": true
+    },
+    {
+      "test": "zh complete action matrix missing/verify",
+      "pass": true
+    },
+    {
+      "test": "no page errors or forbidden network path",
+      "pass": true
+    }
+  ],
+  "printLayoutAndRaceChecks": [
+    {
+      "test": "English header fits 320px including language links",
+      "pass": true
+    },
+    {
+      "test": "rationale JSON multi-line round trip",
+      "pass": true
+    },
+    {
+      "test": "English PDF complete transaction and event IDs",
+      "pass": true
+    },
+    {
+      "test": "all six accepted rationale lines print",
+      "pass": true
+    },
+    {
+      "test": "fresh context has empty note",
+      "pass": true
+    },
+    {
+      "test": "revisit market restores only its note and timestamp",
+      "pass": true
+    },
+    {
+      "test": "revisit missing restores only its note and timestamp",
+      "pass": true
+    },
+    {
+      "test": "overlapping context imports retain most recent successful file and decision",
+      "pass": true
+    },
+    {
+      "test": "editing rationale prevents older import error replacing visible context",
+      "pass": true
+    },
+    {
+      "test": "language navigation opens clearly fresh default market review",
+      "pass": true
+    },
+    {
+      "test": "Chinese header fits 320px including language links",
+      "pass": true
+    },
+    {
+      "test": "Chinese PDF complete six-line rationale",
+      "pass": true
+    },
+    {
+      "test": "Chinese PDF complete transaction and event IDs",
+      "pass": true
+    }
+  ]
+}

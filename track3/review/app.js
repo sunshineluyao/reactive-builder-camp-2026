@@ -4,6 +4,7 @@
   const {text, lang} = window.PegPulseLocale;
   const proof = window.ReceiptProof;
   const ai = window.StablecoinAI;
+  const handoff = window.PegPulseHandoff;
   const $ = id => document.getElementById(id);
   const scenarios = Array.from(document.querySelectorAll('[data-kind]'));
   const names = {origin:'Origin quote', reactive:'Reactive evaluation', destination:'Destination callback'};
@@ -21,6 +22,11 @@
   let importedPacket = null;
   let marketPacket = null;
   let publishedRun = null;
+  let assessment = null;
+  let choice = null;
+  let choiceAt = null;
+  const decisions = new Map();
+  let reviewRevision = 0;
   const defaultSource = new URLSearchParams(location.search).get('source') || 'published';
 
   function element(tag, cls, value) {
@@ -34,6 +40,31 @@
     $('verification').textContent = text(detail);
     document.querySelector('.run-notice').dataset.state = state;
   }
+  function clearChoice() {
+    choice = null;
+    choiceAt = null;
+    $('task-feedback').textContent = '';
+    $('review-next').textContent = '';
+    $('review-note').value = '';
+    $('print-note').textContent = '';
+    $('recorded-choice').hidden = true;
+    $('export-review').disabled = true;
+    for (const button of document.querySelectorAll('[data-answer]')) button.setAttribute('aria-pressed','false');
+  }
+  function showChoice(saved, restored = false) {
+    choice = saved.choice;
+    choiceAt = saved.at;
+    const kind = assessment.evidence.kind;
+    for (const button of document.querySelectorAll('[data-answer]')) button.setAttribute('aria-pressed',String(button.dataset.answer === choice.action));
+    const parts = [handoff.contexts[kind], handoff.actions[choice.action], handoff.feedback[choice.comparison]];
+    if (restored) parts.push('Restored your decision for this evidence.');
+    $('task-feedback').textContent = parts.map(text).join(' · ');
+    $('review-next').textContent = choice.next.map(text).join(' ');
+    $('review-note').value = saved.rationale;
+    $('print-note').textContent = saved.rationale;
+    $('recorded-choice').hidden = false;
+    $('export-review').disabled = false;
+  }
   function reset() {
     active = null;
     fallback = null;
@@ -41,9 +72,11 @@
     importedPacket = null;
     marketPacket = null;
     publishedRun = null;
+    assessment = null;
+    decisions.clear();
+    reviewRevision = 0;
+    clearChoice();
     document.querySelector('.review-task').hidden = true;
-    $('task-feedback').textContent = '';
-    document.querySelectorAll('[data-answer]').forEach(btn => btn.setAttribute('aria-pressed','false'));
     $('live-check').hidden = true;
     $('live-check').disabled = false;
     $('live-progress').textContent = '';
@@ -103,9 +136,29 @@
     r.append(element('dt','',label),element('dd','',value));
     return r;
   }
-  function usd(quote) {
-    if (!quote || !Number.isSafeInteger(quote.usdMicros) || quote.usdMicros <= 0) return 'Missing or invalid';
-    return '$' + (quote.usdMicros / 1000000).toFixed(6);
+  function sourceName(source) {
+    if (!source) return '';
+    try { return new URL(source).hostname || source; } catch { return source; }
+  }
+  function sourceTime(utc, age, source) {
+    if (!utc) return text('No timestamp');
+    const interval = age === 0 ? 'At the alert time' : age < 0 ? String(-age) + ' s after alert' : String(age) + ' s before alert';
+    return [utc.replace('T',' '), text(interval), sourceName(source)].filter(Boolean).join(' · ');
+  }
+  function showInputs(alert, evidence) {
+    const history = evidence.pairHistory;
+    const cells = [row('Receipt quote', (alert.priceBps / 10000).toFixed(4) + ' USDT')];
+    for (const ref of evidence.references) {
+      const price = ref.usdMicros === null ? '' : '$' + (ref.usdMicros / 1000000).toFixed(6);
+      const statusLabels = {missing:'Missing',invalid:'Invalid reference',stale:'Stale reference',future:'After the alert'};
+      const parts = [price, statusLabels[ref.status] && text(statusLabels[ref.status])];
+      if (ref.observedAtUtc) parts.push(sourceTime(ref.observedAtUtc, ref.ageSeconds, ref.source));
+      cells.push(row(ref.pair, parts.filter(Boolean).join(' · ')));
+    }
+    cells.push(row('Prior pair quotes', String(history.count)),
+      row('Latest prior close', history.latestCloseUtc ? sourceTime(history.latestCloseUtc, history.latestAgeSeconds, history.latestSource) : 'Missing'),
+      row('Observation time (UTC)', handoff.stamp(alert.observedAt)));
+    $('features').replaceChildren(...cells);
   }
   function assess(kind, context) {
     if (!active) return;
@@ -116,6 +169,9 @@
     else if (kind === 'import') evidence = context;
     else if (kind !== 'absent') evidence = ai.demoContext(alert,kind);
     const output = ai.assess(alert,evidence);
+    assessment = {output, evidence:handoff.evidenceFor(kind,alert,evidence,output)};
+    clearChoice();
+    if (decisions.has(kind)) showChoice(decisions.get(kind),true);
     const syntheticReplay = ['corroborated','pool-only','missing'].includes(kind);
     $('return-context').hidden = !syntheticReplay || (currentMode === 'local' && !importedPacket) || Boolean(marketPacket && !importedPacket);
     $('return-context').textContent = text(importedPacket ? 'Return to imported context' : 'Return to alert evidence');
@@ -138,15 +194,8 @@
     $('result-box').dataset.decision = output.decision;
     $('decision-label').textContent = lang === 'zh' ? output.labelZh : output.label;
     $('reason').textContent = lang === 'zh' ? output.reasonZh : output.reason;
-    $('score').textContent = text(Number.isFinite(output.score) ? 'Model score ' + (output.score > 0 && output.score < 0.001 ? output.score.toExponential(2) : output.score.toFixed(3)) : 'Score withheld');
-    const history = Array.isArray(evidence?.history) ? evidence.history : [];
-    $('features').replaceChildren(
-      row('Receipt quote', (alert.priceBps / 10000).toFixed(4) + ' USDT'),
-      row('USDC / USD reference', usd(evidence?.references?.['USDC/USD'])),
-      row('USDT / USD reference', usd(evidence?.references?.['USDT/USD'])),
-      row('Prior pair quotes', String(history.length)),
-      row('Observation time (UTC)', new Date(alert.observedAt * 1000).toISOString().replace('T',' ').replace('.000Z',''))
-    );
+    $('score').textContent = text(Number.isFinite(output.score) ? 'Priority score (uncalibrated) ' + (output.score > 0 && output.score < 0.001 ? output.score.toExponential(2) : output.score.toFixed(3)) : 'Score withheld');
+    showInputs(alert,assessment.evidence);
     $('context-data').textContent = JSON.stringify({alert,context:evidence,output},null,2);
   }
   function accept(result, mode) {
@@ -168,6 +217,7 @@
     }
     for (const btn of scenarios) btn.disabled = false;
     $('context-input').disabled = false;
+    document.querySelector('.review-task').hidden = false;
     assess(mode === 'local' ? 'corroborated' : 'absent');
   }
   async function rpc(role, method, params) {
@@ -202,7 +252,7 @@
         publishedRun = run;
         $('live-check').hidden = false;
         document.querySelector('[data-kind="absent"]').hidden = false;
-        document.querySelector('.review-task').hidden = false;
+        const beforeMarketLoad = reviewRevision;
         try {
           const response = await fetch('../evidence/market/public-context.json');
           if (!response.ok) throw Error();
@@ -211,7 +261,7 @@
           if (packet.provenance !== 'observed' || !ai.assess(verified.alert,packet).inferenceRan) throw Error();
           marketPacket = packet;
           document.querySelector('[data-kind="market"]').hidden = false;
-          assess('market');
+          if (beforeMarketLoad === reviewRevision) assess('market');
         } catch (error) {
           if (current === epoch) $('context-error').textContent = text('Archived market evidence could not be validated.');
         }
@@ -238,8 +288,13 @@
     $('live-check').disabled = true;
     $('live-progress').textContent = text('Checking public testnets');
     try {
-      await proof.fetchPublic(publishedRun,rpc);
+      const {result:canonical} = await proof.fetchPublic(publishedRun,rpc);
       if (current !== epoch) return;
+      if (canonical.alert.evidenceId !== active.alert.evidenceId || canonical.alert.observedAt !== active.alert.observedAt ||
+          canonical.alert.priceBps !== active.alert.priceBps || proof.roles.some(role => canonical.legs[role].blockHash !== active.legs[role].blockHash)) {
+        throw Error('The canonical receipts differ from the displayed snapshot.');
+      }
+      active = canonical;
       currentMode = 'live'; status(...modes.live,'live');
       $('live-progress').textContent = '';
     } catch (error) {
@@ -252,15 +307,40 @@
       if (current === epoch) $('live-check').disabled = false;
     }
   });
-  for (const choice of document.querySelectorAll('[data-answer]')) choice.addEventListener('click',() => {
-    if (!marketPacket) { $('task-feedback').textContent = text('Archived market evidence could not be validated.'); return; }
-    const result = ai.assess(active.alert,marketPacket);
-    document.querySelectorAll('[data-answer]').forEach(b => b.setAttribute('aria-pressed',String(b === choice)));
-    const matches = choice.dataset.answer === result.decision;
-    $('task-feedback').textContent = text(matches ? 'Your choice agrees with the model.' : 'Your choice differs from the model.') + ' ' +
-      text('For the archived prices, the USD references and pair history do not corroborate a 70 bp fall. A reviewer can still escalate independently.');
+  for (const button of document.querySelectorAll('[data-answer]')) button.addEventListener('click',() => {
+    if (!assessment || !active) return;
+    ++reviewRevision;
+    const {evidence,output} = assessment;
+    const action = button.dataset.answer;
+    const previous = decisions.get(evidence.kind);
+    const saved = previous?.choice.action === action ? previous : {
+      choice:handoff.deskDecision(action,evidence,output), at:new Date().toISOString(), rationale:''
+    };
+    decisions.set(evidence.kind,saved);
+    showChoice(saved);
   });
-  if (lang === 'zh') $('comparison-link').href = $('comparison-link').href.replace('README.md','README.zh-CN.md');
+  $('review-note').addEventListener('input',() => {
+    const saved = assessment && decisions.get(assessment.evidence.kind);
+    if (saved) {
+      ++reviewRevision;
+      saved.rationale = $('review-note').value.slice(0,280);
+      $('print-note').textContent = saved.rationale;
+    }
+  });
+  $('export-review').addEventListener('click',() => {
+    if (!choice || !assessment || !active) return;
+    const note = handoff.build({result:active, mode:currentMode, ...assessment, choice, decidedAtUtc:choiceAt,
+      exportedAtUtc:new Date().toISOString(), language:lang, translate:text, rationale:decisions.get(assessment.evidence.kind).rationale.trim() || null});
+    const url = URL.createObjectURL(new Blob([JSON.stringify(note,null,2) + '\n'],{type:'application/json'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'pegpulse-' + active.alert.evidenceId.slice(2,14) + '-' + assessment.evidence.kind + '-' + choice.action + '.json';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  });
+  if (lang === 'zh') {
+    for (const id of ['comparison-link','ai-review-link']) $(id).href = $(id).href.replace('README.md','README.zh-CN.md');
+  }
   $('snapshot').addEventListener('click',() => {
     if (!fallback) return;
     try { accept(proof.verify(fallback,fallback.receipts),'offline'); }
@@ -276,18 +356,20 @@
     e.target.value = '';
     if (!file || !active) return;
     const current = epoch;
+    const request = ++reviewRevision;
     try {
       const packet = await readFile(file);
-      if (epoch === current) {
+      if (epoch === current && reviewRevision === request) {
+        decisions.delete('import');
         importedPacket = packet;
         assess('import',packet);
       }
     } catch (error) {
-      if (epoch === current) $('context-error').textContent = text('Context import failed. ' + error.message);
+      if (epoch === current && reviewRevision === request) $('context-error').textContent = text('Context import failed. ' + error.message);
     }
   });
-  for (const btn of scenarios) btn.addEventListener('click',() => assess(btn.dataset.kind));
-  $('return-context').addEventListener('click',() => assess(importedPacket ? 'import' : 'absent',importedPacket));
+  for (const btn of scenarios) btn.addEventListener('click',() => { ++reviewRevision; assess(btn.dataset.kind); });
+  $('return-context').addEventListener('click',() => { ++reviewRevision; assess(importedPacket ? 'import' : 'absent',importedPacket); });
   $('print').addEventListener('click',() => window.print());
   let expandedForPrint = [];
   window.addEventListener('beforeprint',() => {

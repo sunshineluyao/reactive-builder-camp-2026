@@ -1,0 +1,217 @@
+{
+  "date": "2026-11-30",
+  "reviewType": "AI-only engineering review",
+  "humanParticipants": 0,
+  "baselineCommit": "1a3bc1eb5ad94427f237bafd28af6b3a6cd77f04",
+  "procedure": {
+    "round1": "Three separate AI sessions committed actions on the five blinded historical cards before using the original public review page. No access to future closes, model advice for these cards or peer votes was permitted. Each then operated an isolated Chromium instance against the same public application files. The on-chain desk exercise involved the separate signed 0.9930 testnet quote.",
+    "round2": "The same three reviewers independently repeated the initial UI checks and downloaded the JSON handoffs on the first revision.",
+    "round3": "The same reviewers retested their new findings on the second revision. A fourth AI session independently checked browser edge cases, including delayed imports, print and small screens.",
+    "interpretation": "Role prompts share an assistant model family. Deliberately chosen cases, no random sample of incidents, no participant timing or adoption measurements. The five-minute outcome is a price proxy."
+  },
+  "roles": [
+    "treasury risk",
+    "on-call operations",
+    "evidence and Chinese interface"
+  ],
+  "actions": [
+    "escalate",
+    "observe",
+    "verify"
+  ],
+  "cases": [
+    {
+      "case": "A",
+      "eventTimeUtc": "2023-03-13T13:00:00Z",
+      "blindPacket": {
+        "pair": 0.9892,
+        "usd": {
+          "USDC/USD": {
+            "price": 0.99058,
+            "age_seconds": 0
+          },
+          "USDT/USD": {
+            "price": 1.0017,
+            "age_seconds": 0
+          }
+        },
+        "same_direction_prior": 14,
+        "prior_traded": 14
+      },
+      "recordedAgentActions": {
+        "treasury risk": "escalate",
+        "on-call operations": "escalate",
+        "evidence and Chinese interface": "escalate"
+      },
+      "frozenModel": "escalate",
+      "subsequentClosesBps": [
+        9894,
+        9893,
+        9907,
+        9921,
+        9922
+      ],
+      "subsequentSameDirectionCount": 5,
+      "persistentProxy": true
+    },
+    {
+      "case": "B",
+      "eventTimeUtc": "2023-03-14T13:42:00Z",
+      "blindPacket": {
+        "pair": 0.9945,
+        "usd": {
+          "USDC/USD": {
+            "price": 0.99845,
+            "age_seconds": 0
+          },
+          "USDT/USD": {
+            "price": 1.0057,
+            "age_seconds": 0
+          }
+        },
+        "same_direction_prior": 6,
+        "prior_traded": 15
+      },
+      "recordedAgentActions": {
+        "treasury risk": "escalate",
+        "on-call operations": "observe",
+        "evidence and Chinese interface": "observe"
+      },
+      "frozenModel": "observe",
+      "subsequentClosesBps": [
+        9951,
+        9950,
+        9948,
+        9950,
+        9949
+      ],
+      "subsequentSameDirectionCount": 2,
+      "persistentProxy": false
+    },
+    {
+      "case": "C",
+      "eventTimeUtc": "2023-03-14T13:51:00Z",
+      "blindPacket": {
+        "pair": 0.9945,
+        "usd": {
+          "USDC/USD": {
+            "price": 0.99866,
+            "age_seconds": 60
+          },
+          "USDT/USD": {
+            "price": 1.00477,
+            "age_seconds": 0
+          }
+        },
+        "same_direction_prior": 5,
+        "prior_traded": 15
+      },
+      "recordedAgentActions": {
+        "treasury risk": "verify",
+        "on-call operations": "verify",
+        "evidence and Chinese interface": "verify"
+      },
+      "frozenModel": "observe",
+      "subsequentClosesBps": [
+        9950,
+        9942,
+        9946,
+        9944,
+        9947
+      ],
+      "subsequentSameDirectionCount": 4,
+      "persistentProxy": true
+    },
+    {
+      "case": "D",
+      "eventTimeUtc": "2023-03-15T13:16:00Z",
+      "blindPacket": {
+        "pair": 0.9947,
+        "usd": {
+          "USDC/USD": {
+            "price": 0.99909,
+            "age_seconds": 0
+          },
+          "USDT/USD": {
+            "price": 1.00526,
+            "age_seconds": 0
+          }
+        },
+        "same_direction_prior": 11,
+        "prior_traded": 13
+      },
+      "recordedAgentActions": {
+        "treasury risk": "escalate",
+        "on-call operations": "escalate",
+        "evidence and Chinese interface": "escalate"
+      },
+      "frozenModel": "escalate",
+      "subsequentClosesBps": [
+        9952,
+        9953,
+        9950,
+        9951,
+        9952
+      ],
+      "subsequentSameDirectionCount": 0,
+      "persistentProxy": false
+    },
+    {
+      "case": "E",
+      "eventTimeUtc": "2023-03-12T13:44:00Z",
+      "blindPacket": {
+        "pair": 0.9569,
+        "usd": {
+          "USDT/USD": {
+            "price": 1.00893,
+            "age_seconds": 0
+          }
+        },
+        "same_direction_prior": 13,
+        "prior_traded": 13
+      },
+      "recordedAgentActions": {
+        "treasury risk": "escalate",
+        "on-call operations": "escalate",
+        "evidence and Chinese interface": "escalate"
+      },
+      "frozenModel": "insufficient",
+      "subsequentClosesBps": [
+        9569,
+        9566,
+        9567,
+        9566,
+        9564
+      ],
+      "subsequentSameDirectionCount": 5,
+      "persistentProxy": true
+    }
+  ],
+  "observedIssues": [
+    {
+      "issue": "wrong evidence used in feedback",
+      "original": "A synthetic escalation was compared with archived prices. Signing-time abstention could show agreement with monitoring.",
+      "retest": "Each of the three reviewers verified context-specific feedback and a neutral abstention."
+    },
+    {
+      "issue": "no independent verification choice",
+      "original": "The signing view offered only monitor or escalate.",
+      "retest": "Three reviewers downloaded an independent-verification decision identifying both missing dollar prices and the missing prior pair closes."
+    },
+    {
+      "issue": "no transferable decision record",
+      "original": "The original UI had no decision JSON export.",
+      "retest": "Three reviewers inspected actual downloads for scope, timestamps, missingness and receipt provenance."
+    },
+    {
+      "issue": "override reason, review continuity and evidence semantics",
+      "foundOn": "first revision",
+      "retest": "Risk reviewer verified a 280-character reason survives a round trip and clears on a different action. Operations reviewer verified separate choices and notes per context, with export disabled for an undecided view. Chinese-language reviewer verified UTC age wording, restored Chinese notes and distinct raw and normalized missing-packet reasons."
+    },
+    {
+      "issue": "late imports and clipped print notes",
+      "foundBy": "fresh browser QA session",
+      "retest": "A later operator choice took precedence over an older file read. A4 PDFs in English and Chinese included six rationale lines, all three full transaction hashes and the event ID. The header fit a 320-pixel viewport."
+    }
+  ]
+}

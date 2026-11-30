@@ -1,0 +1,264 @@
+{
+  "generatedBy": "Automated Chromium replay of the public reviewer",
+  "humanParticipants": 0,
+  "handoffs": [
+    {
+      "schema": "pegpulse-review-handoff/v1",
+      "language": "en",
+      "exportedAtUtc": "2026-11-30T02:25:18.124Z",
+      "alert": {
+        "evidenceId": "0x38b66270063a8a1180e269f0b633a2e3ed599d9e4f1fd370994c1f4ed38ac554",
+        "priceBps": 9930,
+        "observedAt": 1795786692,
+        "observedAtUtc": "2026-11-27T13:38:12Z",
+        "pair": "USDC/USDT"
+      },
+      "receipts": {
+        "verificationAtExport": "offline-public-snapshot",
+        "legs": {
+          "origin": {
+            "chainId": 11155111,
+            "address": "0x738f50d330f3dab04e88c3e30127d2a749b10940",
+            "txHash": "0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604",
+            "logIndex": 2,
+            "blockNumber": 12223653,
+            "blockHash": "0x602baf4670b0f0854b74a249d8511e3006a2e37fb3d6cc8de66fecff90a53f52"
+          },
+          "reactive": {
+            "chainId": 5318007,
+            "address": "0x738f50d330f3dab04e88c3e30127d2a749b10940",
+            "txHash": "0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27",
+            "logIndex": 2,
+            "blockNumber": 9380141,
+            "blockHash": "0xf0ad6be5a764d249c5df59166c7722c68f9b47b627a7ffbb66b8640a59ad1c92"
+          },
+          "destination": {
+            "chainId": 84532,
+            "address": "0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e",
+            "txHash": "0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602",
+            "logIndex": 0,
+            "blockNumber": 64324126,
+            "blockHash": "0x8b768fff4735f0d6767d8f58a647b85b822180b1b6c3167f6b268273ffbe7c30"
+          }
+        }
+      },
+      "evidence": {
+        "kind": "absent",
+        "provenance": "none",
+        "packetStatus": "absent",
+        "references": [
+          {
+            "pair": "USDC/USD",
+            "usdMicros": null,
+            "source": null,
+            "observedAtUtc": null,
+            "ageSeconds": null,
+            "status": "missing"
+          },
+          {
+            "pair": "USDT/USD",
+            "usdMicros": null,
+            "source": null,
+            "observedAtUtc": null,
+            "ageSeconds": null,
+            "status": "missing"
+          }
+        ],
+        "pairHistory": {
+          "count": 0,
+          "latestCloseUtc": null,
+          "latestAgeSeconds": null,
+          "latestSource": null
+        }
+      },
+      "model": {
+        "version": "sc-triage-mlp-v1",
+        "decision": "insufficient",
+        "reasonCode": "no_reference_packet",
+        "runtimeReasonCode": "context_mismatch",
+        "inferenceRan": false,
+        "priorityScore": null,
+        "scoreIsCalibratedProbability": false
+      },
+      "reviewer": {
+        "action": "verify",
+        "rationale": null,
+        "decidedAtUtc": "2026-11-30T02:25:18.072Z",
+        "comparison": "abstained",
+        "nextCheck": "Obtain traded dollar prices for USDC/USD + USDT/USD, with source links and closes within the five minutes ending at the alert. Recover at least two sourced USDC/USDT closes in the preceding 15 minutes, including one from the last five minutes."
+      }
+    },
+    {
+      "schema": "pegpulse-review-handoff/v1",
+      "language": "en",
+      "exportedAtUtc": "2026-11-30T02:25:18.272Z",
+      "alert": {
+        "evidenceId": "0x38b66270063a8a1180e269f0b633a2e3ed599d9e4f1fd370994c1f4ed38ac554",
+        "priceBps": 9930,
+        "observedAt": 1795786692,
+        "observedAtUtc": "2026-11-27T13:38:12Z",
+        "pair": "USDC/USDT"
+      },
+      "receipts": {
+        "verificationAtExport": "offline-public-snapshot",
+        "legs": {
+          "origin": {
+            "chainId": 11155111,
+            "address": "0x738f50d330f3dab04e88c3e30127d2a749b10940",
+            "txHash": "0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604",
+            "logIndex": 2,
+            "blockNumber": 12223653,
+            "blockHash": "0x602baf4670b0f0854b74a249d8511e3006a2e37fb3d6cc8de66fecff90a53f52"
+          },
+          "reactive": {
+            "chainId": 5318007,
+            "address": "0x738f50d330f3dab04e88c3e30127d2a749b10940",
+            "txHash": "0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27",
+            "logIndex": 2,
+            "blockNumber": 9380141,
+            "blockHash": "0xf0ad6be5a764d249c5df59166c7722c68f9b47b627a7ffbb66b8640a59ad1c92"
+          },
+          "destination": {
+            "chainId": 84532,
+            "address": "0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e",
+            "txHash": "0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602",
+            "logIndex": 0,
+            "blockNumber": 64324126,
+            "blockHash": "0x8b768fff4735f0d6767d8f58a647b85b822180b1b6c3167f6b268273ffbe7c30"
+          }
+        }
+      },
+      "evidence": {
+        "kind": "market",
+        "provenance": "observed",
+        "packetStatus": "scored",
+        "references": [
+          {
+            "pair": "USDC/USD",
+            "usdMicros": 999870,
+            "source": "https://www.bitstamp.net/api/v2/ohlc/usdcusd/?step=60&limit=15&end=1795786620",
+            "observedAtUtc": "2026-11-27T13:38:00Z",
+            "ageSeconds": 12,
+            "status": "available"
+          },
+          {
+            "pair": "USDT/USD",
+            "usdMicros": 998720,
+            "source": "https://api.exchange.coinbase.com/products/USDT-USD/candles?start=2026-11-27T13:23:00Z&end=2026-11-27T13:37:00Z&granularity=60",
+            "observedAtUtc": "2026-11-27T13:38:00Z",
+            "ageSeconds": 12,
+            "status": "available"
+          }
+        ],
+        "pairHistory": {
+          "count": 15,
+          "latestCloseUtc": "2026-11-27T13:38:00Z",
+          "latestAgeSeconds": 12,
+          "latestSource": "https://data-api.binance.vision/api/v3/klines?symbol=USDCUSDT&interval=1m&startTime=1795785780000&endTime=1795786679999&limit=15"
+        }
+      },
+      "model": {
+        "version": "sc-triage-mlp-v1",
+        "decision": "observe",
+        "reasonCode": "model_decision",
+        "runtimeReasonCode": "model_decision",
+        "inferenceRan": true,
+        "priorityScore": 9.195191562778733e-08,
+        "scoreIsCalibratedProbability": false
+      },
+      "reviewer": {
+        "action": "escalate",
+        "rationale": "Check the next traded close before closing this review.",
+        "decidedAtUtc": "2026-11-30T02:25:18.205Z",
+        "comparison": "overrides",
+        "nextCheck": "Give the on-call reviewer the source receipt and the two USD-reference statuses."
+      }
+    },
+    {
+      "schema": "pegpulse-review-handoff/v1",
+      "language": "en",
+      "exportedAtUtc": "2026-11-30T02:25:18.440Z",
+      "alert": {
+        "evidenceId": "0x38b66270063a8a1180e269f0b633a2e3ed599d9e4f1fd370994c1f4ed38ac554",
+        "priceBps": 9930,
+        "observedAt": 1795786692,
+        "observedAtUtc": "2026-11-27T13:38:12Z",
+        "pair": "USDC/USDT"
+      },
+      "receipts": {
+        "verificationAtExport": "offline-public-snapshot",
+        "legs": {
+          "origin": {
+            "chainId": 11155111,
+            "address": "0x738f50d330f3dab04e88c3e30127d2a749b10940",
+            "txHash": "0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604",
+            "logIndex": 2,
+            "blockNumber": 12223653,
+            "blockHash": "0x602baf4670b0f0854b74a249d8511e3006a2e37fb3d6cc8de66fecff90a53f52"
+          },
+          "reactive": {
+            "chainId": 5318007,
+            "address": "0x738f50d330f3dab04e88c3e30127d2a749b10940",
+            "txHash": "0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27",
+            "logIndex": 2,
+            "blockNumber": 9380141,
+            "blockHash": "0xf0ad6be5a764d249c5df59166c7722c68f9b47b627a7ffbb66b8640a59ad1c92"
+          },
+          "destination": {
+            "chainId": 84532,
+            "address": "0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e",
+            "txHash": "0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602",
+            "logIndex": 0,
+            "blockNumber": 64324126,
+            "blockHash": "0x8b768fff4735f0d6767d8f58a647b85b822180b1b6c3167f6b268273ffbe7c30"
+          }
+        }
+      },
+      "evidence": {
+        "kind": "corroborated",
+        "provenance": "synthetic",
+        "packetStatus": "scored",
+        "references": [
+          {
+            "pair": "USDC/USD",
+            "usdMicros": 990400,
+            "source": "fixture:usd-reference/usdc",
+            "observedAtUtc": "2026-11-27T13:37:57Z",
+            "ageSeconds": 15,
+            "status": "available"
+          },
+          {
+            "pair": "USDT/USD",
+            "usdMicros": 1000100,
+            "source": "fixture:usd-reference/usdt",
+            "observedAtUtc": "2026-11-27T13:38:02Z",
+            "ageSeconds": 10,
+            "status": "available"
+          }
+        ],
+        "pairHistory": {
+          "count": 3,
+          "latestCloseUtc": "2026-11-27T13:37:12Z",
+          "latestAgeSeconds": 60,
+          "latestSource": "fixture:pair/3"
+        }
+      },
+      "model": {
+        "version": "sc-triage-mlp-v1",
+        "decision": "escalate",
+        "reasonCode": "model_decision",
+        "runtimeReasonCode": "model_decision",
+        "inferenceRan": true,
+        "priorityScore": 0.9999996423887534,
+        "scoreIsCalibratedProbability": false
+      },
+      "reviewer": {
+        "action": "escalate",
+        "rationale": null,
+        "decidedAtUtc": "2026-11-30T02:25:18.355Z",
+        "comparison": "agrees",
+        "nextCheck": "Give the on-call reviewer the source receipt and the two USD-reference statuses. Obtain observed prices before acting on this illustration."
+      }
+    }
+  ]
+}

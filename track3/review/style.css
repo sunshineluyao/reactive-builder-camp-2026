@@ -7,3 +7,13 @@
 .return-context{font-size:12px;color:var(--teal);background:none;border:0;padding:2px 0 7px;text-decoration:underline;text-underline-offset:2px}@media print{.return-context{display:none}}
 
 [hidden]{display:none!important}.top-actions{display:flex;flex-wrap:wrap;gap:.45rem}.top-actions a{text-decoration:none}.market-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.8rem 0;font-size:.9rem}.review-task{border-block:1px solid var(--line);padding:1.15rem 0;margin-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}.review-task h2{font-size:1.55rem;margin:.25rem 0}.review-task p,.task-tools a{font-size:.94rem}.task-tools a{display:inline-block;margin-top:.6rem}.task-tools button{margin:.2rem .3rem .4rem 0}#live-check{margin:.6rem 0 .2rem}.market-links a,.task-tools a{color:#145846}.scenario:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #6850a5;outline-offset:3px}.scenario{font-size:.875rem}.score{font-size:.85rem}.metrics small,.caption{font-size:.85rem}@media(max-width:700px){.review-task{grid-template-columns:1fr}.mast-inner{gap:.5rem}}@media print{#live-check,.review-task,.market-links,.top-actions{display:none}}
+
+.decision-note{border-left:3px solid var(--teal);background:var(--light);padding:12px 16px;margin:.65rem 0}
+.decision-note .field-title{margin-top:.6rem}.decision-note button{margin-top:.8rem}.features dd{overflow-wrap:anywhere;max-width:72%}
+@media print{.review-task:has(.decision-note:not([hidden])){display:block}.review-task .task-actions,.review-task .task-tools a,.review-task button{display:none}}
+
+.decision-note label{display:block;margin-top:.7rem;font-size:.9rem;font-weight:600}.decision-note textarea{display:block;width:100%;max-width:100%;padding:.45rem .6rem;border:1px solid #aebdb1;border-radius:5px;font:inherit;resize:vertical}.decision-note textarea:focus-visible{outline:3px solid #6850a5;outline-offset:2px}
+
+.print-reason{display:none}
+@media print{.decision-note textarea,.decision-note label{display:none}.print-reason:has(#print-note:not(:empty)){display:block;margin-top:.6rem}#print-note{white-space:pre-wrap;overflow-wrap:anywhere}}
+@media(max-width:370px){.mast-inner{height:auto;min-height:53px;flex-wrap:wrap;padding-block:6px;gap:4px 8px}}
