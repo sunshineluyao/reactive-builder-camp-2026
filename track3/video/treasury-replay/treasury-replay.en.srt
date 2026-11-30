@@ -1,0 +1,55 @@
+1
+00:00:00,250 --> 00:00:07,585
+You’re on call for a community treasury. One USDC buys only 0.9930 USDT.
+
+2
+00:00:07,755 --> 00:00:09,053
+Do you wake someone up?
+
+3
+00:00:09,603 --> 00:00:16,740
+A test publisher sent two quotes. The first, 0.9990, stayed inside the band.
+
+4
+00:00:17,290 --> 00:00:23,847
+The second quote fell 70 basis points below parity. Here is its signed transaction.
+
+5
+00:00:24,397 --> 00:00:29,236
+An oracle supplies a price. Here, the test publisher plays that role.
+
+6
+00:00:29,406 --> 00:00:36,788
+Reactive subscribes to the events. The rule runs on Lasna and requests a callback on Base.
+
+7
+00:00:37,338 --> 00:00:43,848
+Base recorded one alert. Open its transaction logs to see which quote caused it.
+
+8
+00:00:45,348 --> 00:00:53,879
+The callback has its own hash. Its log points back to the original source hash and log 2.
+
+9
+00:00:55,379 --> 00:01:04,409
+Did the coin actually lose its peg? At signing, both dollar prices were missing. The model withheld its score.
+
+10
+00:01:04,959 --> 00:01:10,529
+The operator can request an independent check. The desk names the missing prices.
+
+11
+00:01:11,079 --> 00:01:17,752
+Replay the same alert with earlier market prices. Both coins were close to one dollar.
+
+12
+00:01:17,922 --> 00:01:21,472
+None of the 15 earlier pair closes confirmed the fall.
+
+13
+00:01:22,022 --> 00:01:28,201
+The model recommends observation. We can keep monitoring and leave the next shift a reason.
+
+14
+00:01:28,751 --> 00:01:35,389
+Download the handoff. The next volunteer can see why we held off and which receipts to check.
