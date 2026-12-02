@@ -8,15 +8,17 @@ Sunshine · Sunshine Swarm Superintelligence (3S) Lab
 
 **Track 3 · Reactive Meets AI · Cross-chain stablecoin alerts and evidence review**
 
-If one USDC buys only 0.9930 USDT in a pool, should a DAO treasury investigate? PegPulse records the same alert across three chains, then checks contemporary market evidence to set its review priority. A test contract publishes the simulated quotes.
+You are on call for a community treasury. A quote says one USDC buys 0.9930 USDT. Should you wake a colleague? The desk lets you inspect the quote, the resulting Base alert, and independent dollar prices, then record a decision for the next shift. A test publisher supplied the two quotes. All three network transactions are public.
 
-**[Watch the public testnet run · 2 min 30 sec](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@main/track3/video/public/demo.mp4)** · [Three raw receipts](evidence/public-run.json) · [Download the flowchart](architecture.en.png) · [Narration and subtitles](video/README.md)
+**[Watch the on-call treasury demo · 1:37](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [Open the desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en) · [Three raw receipts](evidence/public-run.json) · [Flowchart](architecture.en.png) · [Captions and recording notes](video/treasury-replay/README.md)
 
 [November 29 Demo Day presentation and simulated Q&A · 4 min 40 sec](demo-day/README.en.md) · [Editable slides with bilingual speaker notes](demo-day/Reactive-PegPulse-Demo-Day.en.pptx)
 
 **[Review the signed alert on GitHub](PROOF.md)**. Follow the three receipts for the 0.9930 test quote. At signing, the AI lacked a market packet. In the retrospective replay, 15 Binance closes and two USD prices that closed before the event support **continue observing**. A seven-window historical comparison shows how many alerts the model forwarded and how often persistent moves were missed. [Market prices, review task and comparison](evidence/market/README.md)
 
 Run `python3 scripts/market_evidence.py --live` from this directory to verify all three networks, fetch the markets for the event and run inference. No signing wallet is needed.
+
+To choose your own read-only RPC, pass `--origin-rpc`, `--reactive-rpc` or `--destination-rpc` followed by its URL to the live receipt verifier or market runner. An unavailable public receipt can be retried at a backup provider. A mismatch in the on-chain evidence stops verification.
 
 Members of small community treasuries can inspect the source transaction, Reactive execution and destination callback in a browser without a wallet or gas. Accessible participation and transparent decisions are design goals. [UN target 10.2](https://sdgs.un.org/goals/goal10) · [UN target 16.6](https://sdgs.un.org/goals/goal16)
 
@@ -121,7 +123,7 @@ Use Git, Python 3.10+ and Node.js 20+. Reading the existing transactions require
 ```sh
 git clone https://github.com/sunshineluyao/reactive-builder-camp-2026.git
 cd reactive-builder-camp-2026/track3
-python3 scripts/verify_receipts.py evidence/public-run.json --destination-rpc https://base-sepolia-rpc.publicnode.com
+python3 scripts/verify_receipts.py evidence/public-run.json `--destination-rpc` https://base-sepolia-rpc.publicnode.com
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
@@ -167,7 +169,7 @@ Use the included deployment record with the commands below to check all six sign
 
 ```sh
 DESTINATION_RPC=https://base-sepolia-rpc.publicnode.com node scripts/watch.js evidence/public-deployment.json --out /tmp/stablecoin-public-run.json
-python3 scripts/verify_receipts.py /tmp/stablecoin-public-run.json --destination-rpc https://base-sepolia-rpc.publicnode.com --json
+python3 scripts/verify_receipts.py /tmp/stablecoin-public-run.json `--destination-rpc` https://base-sepolia-rpc.publicnode.com --json
 ```
 
 For your own deployment, supply the console’s exported record. The watcher accepts `--context evidence.json` with the matching event ID, pair, observation time and price sources. The public deployment record contains the test address and six signed hashes. The watcher finds the two automatic transactions by source event. [Deployment record](evidence/public-deployment.json) · [Three receipts](evidence/public-run.json)

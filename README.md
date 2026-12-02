@@ -2,18 +2,20 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+**One USDC buys only 0.9930 USDT. If you were on call for a community treasury, would you wake a colleague?** PegPulse lets you trace the quote to an alert, compare independent market prices, and choose whether to escalate, keep monitoring, or request another check. The next volunteer gets your reason, the next check, and the receipts.
+
+**[Watch the on-call treasury demo · 1:37](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [Try the treasury desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en) · [Match the three receipts](track3/PROOF.md)
+
+Sunshine · Sunshine Swarm Superintelligence (3S) Lab · Reactive Builder Camp 2026 · Track 3, Reactive Meets AI
+
 <picture>
   <source media="(max-width: 860px)" srcset="track3/visual/hero/mobile.svg">
   <img src="track3/visual/hero/desktop.svg" width="100%" alt="The 0.9990 USDC/USDT control stayed on Ethereum Sepolia. The 0.9930 test quote crossed the 50 basis point threshold, Reactive Lasna requested a callback, and Base Sepolia recorded one alert. The original run withheld its score. An observed market replay recommended continued observation.">
 </picture>
 
-**One quote. Three chains. Anyone can verify.**
+In the signed test, an Ethereum Sepolia contract supplied two simulated quotes. Reactive subscribed to its events and evaluated the threshold on Lasna. The 0.9990 control stayed quiet. The 0.9930 quote triggered one Base Sepolia alert. A price oracle supplies an observation. Reactive subscribes to the event and initiates the callback.
 
-Sunshine · Sunshine Swarm Superintelligence (3S) Lab · Reactive Builder Camp 2026 · Track 3, Reactive Meets AI
-
-When a simulated USDC/USDT quote moves more than 0.5% from parity, a contract on Reactive Lasna requests a callback and Base Sepolia records an alert. A community treasury can trace the alert back to Ethereum Sepolia. An off-chain model uses independent dollar prices and recent pair history to decide whether the alert warrants human review.
-
-**[Review the signed alert on GitHub](track3/PROOF.md)** · [Watch the 2:30 competition film](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@e3793927f18683f811bf17db4ec07589045ea14d/track3/video/public/demo.mp4) · [Three contracts and transactions](track3/README.en.md) · [Market evidence and evaluation](track3/evidence/market/README.md) · [Submission links](assignments/hackathon-submission.en.txt)
+[Contracts, deployment and reproduction](track3/README.en.md) · [Market evidence and evaluation](track3/evidence/market/README.md) · [MIT project license](track3/LICENSE) · [DoraHacks submission fields](assignments/hackathon-submission.en.txt)
 
 [Demo Day presentation and simulated Q&A · one 4 min 40 sec recording](track3/demo-day/README.en.md) · [Download the slides](track3/demo-day/Reactive-PegPulse-Demo-Day.en.pptx) · [English transcript](track3/demo-day/script.en.md)
 

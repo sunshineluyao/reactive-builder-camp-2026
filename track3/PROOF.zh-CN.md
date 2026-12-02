@@ -4,7 +4,7 @@
 
 **看到 0.9930 的报价，要通知财库吗？** Base 写入一条告警。签名时没有足够行情，模型暂缓评分。回溯同一时点的真实行情后，模型建议**继续观察**。报价由测试合约模拟，三笔交易均在公开测试网完成。
 
-[观看 2 分 30 秒参赛录像](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@e3793927f18683f811bf17db4ec07589045ea14d/track3/video/public/demo.mp4) · [打开交互核验页](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/review/index.html?lang=zh)
+[观看财库值班录屏 · 1 分 37 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4) · [打开交互值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=zh)
 
 | 2026 年 11 月 27 日（UTC） | 链上发生了什么 | 回执 |
 |---|---|---|
@@ -13,6 +13,8 @@
 | 13:38:14 · Base Sepolia | AlertSink 写入告警，记录源交易及源日志序号。 | [PriceDeviation](https://sepolia.basescan.org/tx/0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602) |
 
 事件 ID 以 `0x38b66270` 开头，以 `d38ac554` 结尾。Base 回执中事件自身的日志序号是 **0**，事件内容记录的**源**日志序号是 **2**。[完整事件 ID、合约地址与原始回执](evidence/public-run.json)
+
+在录像 0:37 暂停。打开 Lasna 回执的回调记录，将其中的目标交易哈希与 Base 回执的交易哈希逐字核对。再看 Base 日志 0，事件内保存的源交易哈希及源日志序号 2 指向表中的 Ethereum Sepolia 报价。
 
 ## 做出判断
 

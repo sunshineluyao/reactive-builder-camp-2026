@@ -8,15 +8,17 @@ Sunshine · Sunshine Swarm Superintelligence (3S) Lab
 
 **Reactive Meets AI（赛道 3） · 稳定币价差告警与证据核验**
 
-DAO 财库看到 1 USDC 只能换 0.9930 USDT 时，如何判断这条报价是否值得人工复核？Reactive PegPulse 先用三条链留下同一条预警的交易证据，再由链下程序核对同期价格，为复核队列分流。本项目用测试合约发布模拟报价。
+一个社区财库的值班员看到 1 USDC 只能换到 0.9930 USDT，要不要叫醒同事？打开值班台可以核对报价、查看触发的 Base 告警和外部美元参考价，再把处理理由交给下一班。项目用测试合约模拟报价，三条链上的执行均可独立核验。
 
-**[观看公开测试网录屏 · 2 分 30 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@main/track3/video/public/demo.mp4)** · [三笔原始回执](evidence/public-run.json) · [下载流程图 PNG](architecture.png) · [英文解说与中文字幕](video/README.zh-CN.md)
+**[观看财库值班录屏 · 1 分 37 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [打开值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=zh) · [三笔原始回执](evidence/public-run.json) · [流程图](architecture.png) · [双语字幕与录制说明](video/treasury-replay/README.md)
 
 [11 月 29 日营内 Demo Day · 展示与模拟问答（4 分 40 秒）](demo-day/README.md) · [含双语备注的 PowerPoint](demo-day/Reactive-PegPulse-Demo-Day.pptx)
 
 **[在 GitHub 直接复核告警](PROOF.zh-CN.md)**。先追踪 0.9930 测试报价的三笔回执。签名时没有独立行情，模型当场暂缓评分。事后调取事件前已收盘的两项美元报价和 15 条币安分钟线，同一模型给出**继续观察**。七个固定时段的历史对照同时报告减少的转介和漏过的持续偏离。[市场行情、财库任务与对照结果](evidence/market/README.zh-CN.md)
 
 在本目录运行 `python3 scripts/market_evidence.py --live`，即可实时复核三链、读取事件对应行情并运行模型，无需签名钱包。
+
+如需指定自己的只读 RPC，可在下方两个在线命令后添加 `--origin-rpc`、--reactive-rpc 或 `--destination-rpc` 和对应地址。默认公共节点暂时无法返回完整回执时，核验器可改用备用节点。回执与链上记录冲突时会终止核验。
 
 小型社区财库可以用浏览器查源交易、Reactive 执行和目标回调，无需钱包和 gas。通过公开可复核的证据和双语材料，项目以包容参与和透明问责为设计方向。[联合国目标 10.2](https://sdgs.un.org/goals/goal10) · [联合国目标 16.6](https://sdgs.un.org/goals/goal16)
 
@@ -121,7 +123,7 @@ forge test
 ```sh
 git clone https://github.com/sunshineluyao/reactive-builder-camp-2026.git
 cd reactive-builder-camp-2026/track3
-python3 scripts/verify_receipts.py evidence/public-run.json --destination-rpc https://base-sepolia-rpc.publicnode.com
+python3 scripts/verify_receipts.py evidence/public-run.json `--destination-rpc` https://base-sepolia-rpc.publicnode.com
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
@@ -167,7 +169,7 @@ node --test tests/wallet.test.js
 
 ```sh
 DESTINATION_RPC=https://base-sepolia-rpc.publicnode.com node scripts/watch.js evidence/public-deployment.json --out /tmp/stablecoin-public-run.json
-python3 scripts/verify_receipts.py /tmp/stablecoin-public-run.json --destination-rpc https://base-sepolia-rpc.publicnode.com --json
+python3 scripts/verify_receipts.py /tmp/stablecoin-public-run.json `--destination-rpc` https://base-sepolia-rpc.publicnode.com --json
 ```
 
 自行部署时，换成工作台导出的六步记录。可向监听器传入 `--context evidence.json`，其中事件 ID、币对、时间和价格来源必须与该次预警对应。公开部署记录保留测试钱包地址与六次签名交易哈希。两条自动交易由监听器按源事件补齐。[六步部署记录](evidence/public-deployment.json) · [三笔运行回执](evidence/public-run.json)

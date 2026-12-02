@@ -4,7 +4,7 @@
 
 **Would you page the treasury over a 0.9930 quote?** The contract recorded one alert on Base. At signing the model withheld its score. With archived market prices for that instant, it recommended **continue observing**. The quote was simulated and the three transactions settled on public testnets.
 
-[Watch the 2:30 competition film](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@e3793927f18683f811bf17db4ec07589045ea14d/track3/video/public/demo.mp4) · [Open the interactive reviewer](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/review/index.html?lang=en)
+[Watch the treasury demo · 1:37](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4) · [Open the interactive treasury desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en)
 
 | November 27, 2026 (UTC) | What happened | Open the receipt |
 |---|---|---|
@@ -13,6 +13,8 @@
 | 13:38:14 · Base Sepolia | AlertSink recorded the alert, including its source transaction and source log index. | [PriceDeviation](https://sepolia.basescan.org/tx/0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602) |
 
 The event ID starts `0x38b66270` and ends `d38ac554`. The Base receipt’s own log index is **0**. Inside that event, the recorded **source** log index is **2**. [Exact event ID, contract addresses and raw receipts](evidence/public-run.json)
+
+Pause at 0:37 in the film. Open the callback record on Reactscan and match its destination transaction hash to the Base transaction. In Base log 0, the indexed source hash and source log index 2 identify the Ethereum Sepolia quote in the first row.
 
 ## Make the decision
 

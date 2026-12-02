@@ -2,11 +2,17 @@
 
 [English](README.md) · **简体中文**
 
-## 黑客松提交录像 · 公开测试网
+## DoraHacks 正式参赛录像
+
+**[观看财库值班录屏 · 1 分 37 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [字幕、操作时间点与回执](treasury-replay/README.md)
+
+从 0.9930 的模拟报价开始，跟随真实浏览器操作找到 Lasna 判断与 Base 回调，再由值班员核对行情、下载交接单。英文解说，内嵌中英字幕。
+
+## 历史演示 · 市场回放与对照结果
 
 **[观看有声演示（2 分 30 秒）](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@main/track3/video/public/demo.mp4)** · [下载 MP4](https://raw.githubusercontent.com/sunshineluyao/reactive-builder-camp-2026/main/track3/video/public/demo.mp4) · [英文字幕](public/demo.en.srt) · [中文字幕](public/demo.zh.srt)
 
-比赛录像从三笔真实测试网回执开始，随后展示签名时的证据不足、事后用三个交易所的历史行情运行模型，以及与两条简单规则的历史对照。[原始回执](../evidence/public-run.json) · [市场输入与结果](../evidence/market/README.zh-CN.md)
+这段早期录像从三笔真实测试网回执开始，随后展示签名时的证据不足、事后用三个交易所的历史行情运行模型，以及与两条简单规则的历史对照。[原始回执](../evidence/public-run.json) · [市场输入与结果](../evidence/market/README.zh-CN.md)
 
 | 片段 | 画面与证据 |
 |---|---|

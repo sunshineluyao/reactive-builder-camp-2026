@@ -2,18 +2,20 @@
 
 [English](README.md) · **简体中文**
 
+**如果 1 USDC 只能换到 0.9930 USDT，财库值班员现在该通知同事吗？** PegPulse 让值班员沿三笔公开回执找到最初的报价，再核对当时的独立行情，决定升级、继续观察或请求补证。接班人可以看到理由、下次要查什么，以及同一条告警的来路。
+
+**[观看财库值班录屏 · 1 分 37 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [试用中文值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=zh) · [逐笔核对公开回执](track3/PROOF.zh-CN.md)
+
+Sunshine · Sunshine Swarm Superintelligence (3S) Lab · Reactive Builder Camp 2026 · Reactive Meets AI（赛道 3）
+
 <picture>
   <source media="(max-width: 860px)" srcset="track3/visual/hero/mobile.zh-CN.svg">
   <img src="track3/visual/hero/desktop.zh-CN.svg" width="100%" alt="两笔 USDC/USDT 模拟报价中，0.9990 留在源链。0.9930 偏离平价 70 个基点，超过 50 个基点的阈值，Reactive Lasna 请求回调，Base Sepolia 写入一条告警。签名时暂缓评分。用同期真实行情回放后，模型建议继续观察。">
 </picture>
 
-**One quote. Three chains. Anyone can verify.**　一条报价，三链共证，人人可验。
+在这次签名测试中，测试合约在 Ethereum Sepolia 模拟报价。Reactive Lasna 订阅报价事件并执行阈值规则，0.9990 留在源链，0.9930 触发 Base Sepolia 写入一条告警。预言机提供价格，Reactive 负责监听和触发回调。
 
-Sunshine · Sunshine Swarm Superintelligence (3S) Lab · Reactive Builder Camp 2026 · Reactive Meets AI（赛道 3）
-
-当 USDC/USDT 模拟报价偏离 1:1 超过 0.5% 时，Ethereum Sepolia 提供报价证据，Reactive Lasna 请求跨链回调，Base Sepolia 记录告警。赛道 3 的链下模型根据可核对的美元报价和价格走势决定是否升级人工复核。
-
-**[免钱包复核这条告警](track3/PROOF.zh-CN.md)** · [观看 2 分 30 秒参赛录像](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@e3793927f18683f811bf17db4ec07589045ea14d/track3/video/public/demo.mp4) · [三个合约与三笔交易](track3/README.md) · [真实行情与对照结果](track3/evidence/market/README.zh-CN.md) · [提交链接](assignments/hackathon-submission.txt)
+[合约、部署与复现](track3/README.md) · [市场数据与对照结果](track3/evidence/market/README.zh-CN.md) · [MIT 项目许可](track3/LICENSE) · [DoraHacks 填写材料](assignments/hackathon-submission.txt)
 
 [11 月 29 日营内 Demo Day · 展示与模拟问答（4 分 40 秒）](track3/demo-day/README.md) · [含双语备注的 PowerPoint](track3/demo-day/Reactive-PegPulse-Demo-Day.pptx) · [中文讲稿](track3/demo-day/script.md)
 

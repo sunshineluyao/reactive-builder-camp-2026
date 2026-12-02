@@ -1,6 +1,6 @@
 # PegPulse on treasury duty · 财库值班实录
 
-[Play the 1 min 37 sec film · 播放短片](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@treasury-replay-preview/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)
+[Play the 1 min 37 sec film · 播放短片](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)
 
 One USDC buys 0.9930 USDT. Would you wake the next treasury volunteer? Follow a signed test quote from Ethereum Sepolia through Reactive Lasna to a Base Sepolia alert, then use the PegPulse review desk to decide what to hand to the next shift.
 
@@ -27,7 +27,7 @@ The three transactions have distinct hashes. Reactscan shows the destination tra
 | Reactive Lasna | QuoteRouted and callback request | [0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27](https://lasna.reactscan.net/tx/0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27) |
 | Base Sepolia | PriceDeviation | [0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602](https://sepolia.basescan.org/tx/0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602) |
 
-[Signed control quote · 对照报价](https://sepolia.etherscan.io/tx/0x33ce718f56820da45bf4fd48b2534df5dc199d89a5214d709187d22db9c622de) · [Proof and market sources · 核验材料](../../PROOF.md) · [Open the interactive desk · 打开值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/ddc24a37c31dfeb753d85d67dc4a09b4bd296d51/track3/review/index.html?lang=en)
+[Signed control quote · 对照报价](https://sepolia.etherscan.io/tx/0x33ce718f56820da45bf4fd48b2534df5dc199d89a5214d709187d22db9c622de) · [Proof and market sources · 核验材料](../../PROOF.md) · [Open the interactive desk · 打开值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en)
 
 ## Recording and access · 录制与字幕
 

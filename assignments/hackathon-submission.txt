@@ -1,40 +1,111 @@
-Reactive PegPulse
-一条报价，三链共证，人人可验。
-Sunshine · Sunshine Swarm Superintelligence (3S) Lab
-Reactive Meets AI · Reactive Lasna testnet (5318007)
+第一屏 · 创建公开项目页
+每个标题后是对应字段。国际赛建议使用英文版正文。以下中文可用于核对原意。
 
-公开仓库
+项目名称
+Reactive PegPulse
+
+项目简介
+PegPulse 帮助社区财库值班员追溯跨链稳定币报价，判断要马上通知同事、继续观察，还是补充证据。
+
+标签
+Reactive Network, DeFi, Stablecoins, AI, Ethereum, Base。选择平台提供的相近标签。
+
+团队名称
+Sunshine Swarm Superintelligence (3S) Lab
+
+公开代表
+Sunshine
+
+团队简介（如有）
+我们开发开放工具，帮助社区财库核实跨链告警并把值班判断交给下一班。
+
+上传 Logo
+使用提交包中的 PegPulse-logo.png，或下载同一图标。
+https://raw.githubusercontent.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/visual/hero/logo.png
+
+GitHub Repo
 https://github.com/sunshineluyao/reactive-builder-camp-2026
 
-参赛视频 · 2 分 30 秒
-https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@e3793927f18683f811bf17db4ec07589045ea14d/track3/video/public/demo.mp4
+Video
+https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4
 
-GitHub 免钱包复核页
-https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.zh-CN.md
+Website
+https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en
 
-交互复核页
-https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/review/index.html?lang=zh
+Other · 链上证据
+https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.md
 
-Ethereum Sepolia · QuoteSource (11155111)
+X / LinkedIn
+选填。如无专用项目账号可留空。
+
+联系资料
+如平台要求，在仅组织者可见的字段填写本人会查看的联系方式。对外展示使用 Sunshine。
+
+项目详细介绍
+社区财库值班员看到 1 USDC 只能换到 0.9930 USDT，需要马上叫醒同事吗？PegPulse 把最初的报价、目标链上的告警和独立行情放在一起。值班员可以升级核查、继续观察或请同事补证，并导出理由和下一步，交给接班人。
+
+演示用 Ethereum Sepolia 上的测试合约模拟两个报价。Reactive Lasna 上的 ReactiveAlert 监听指定事件并检查阈值。0.9990 在 50 个基点的范围内，0.9930 偏离 70 个基点，触发回调。Base Sepolia 上的 AlertSink 写入一条告警。观众可以沿三笔公开交易回到最初的源交易和源日志序号 2。
+
+值班台在浏览器内先校验证据。签名时缺少独立价格，系统保留告警、暂缓评分。事后用事件前已收盘的两种美元参考价及交易对历史回放，同一个冻结神经网络建议继续观察。最终决定由值班员记录，读回执和导出交接单都无需钱包、签名或 gas。
+
+实现采用 Solidity、Foundry、Python 和浏览器 JavaScript。Sunshine 在测试网签署部署、绑定和两次报价。AI 编程工具协助完成代码、测试、文档和视频。团队通过链上回执核对、合约测试、模型复算和历史对照验证实现。
+
+[公开核验页与三笔回执](https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.zh-CN.md)。
+
+第二屏 · 正式参赛
+创建项目页后，回到活动表单，选择这个项目并正式提交。
+
+Build
+Reactive PegPulse
+
+Track
+Reactive Meets AI
+
+部署地址与网络
+Reactive 使用 Lasna 测试网。三段链路都是公开测试网。
+
+Ethereum Sepolia (11155111) | QuoteSource
 0x738f50d330f3dab04e88c3e30127d2a749b10940
 https://sepolia.etherscan.io/address/0x738f50d330f3dab04e88c3e30127d2a749b10940
+
+Reactive Lasna (5318007) | ReactiveAlert
+0x738f50d330f3dab04e88c3e30127d2a749b10940
+https://lasna.reactscan.net/address/0x738f50d330f3dab04e88c3e30127d2a749b10940
+
+Base Sepolia (84532) | AlertSink
+0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e
+https://sepolia.basescan.org/address/0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e
+
+源合约与 Reactive 合约的十六进制地址相同，部署在不同链上，请用各自的 chain ID 和浏览器核对。
+
+同一告警的三笔交易
+2026 年 11 月 27 日的 0.9930 触发报价。
+
+Ethereum Sepolia | PriceObserved | 13:38:12 UTC
 0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604
 https://sepolia.etherscan.io/tx/0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604
 
-Reactive Lasna · ReactiveAlert (5318007)
-0x738f50d330f3dab04e88c3e30127d2a749b10940
-https://lasna.reactscan.net/address/0x738f50d330f3dab04e88c3e30127d2a749b10940
+Reactive Lasna | QuoteRouted | 13:38:12 UTC
 0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27
 https://lasna.reactscan.net/tx/0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27
 
-Base Sepolia · AlertSink (84532)
-0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e
-https://sepolia.basescan.org/address/0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e
+Base Sepolia | PriceDeviation | 13:38:14 UTC
 0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602
 https://sepolia.basescan.org/tx/0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602
 
-真实行情与历史对照
-https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/e3793927f18683f811bf17db4ec07589045ea14d/track3/evidence/market/README.zh-CN.md
+Reactscan 给出 Base 回调交易哈希。Base 日志 0 内记录了最初的 Sepolia 交易哈希及源日志序号 2。
 
-AI 复核报告、五个案例与三份交接记录
-https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/evidence/ai-review/README.zh-CN.md
+赛道 1 的延迟题
+本项目选择赛道 3，此题选填。如需作答：本次源链和 Lasna 区块时间均为 13:38:12 UTC，Base 为 13:38:14 UTC。首尾相差两秒，只代表一次测试网样本，时间戳精度为一秒。
+
+如询问运行系统里的 AI
+Base 告警进入浏览器工作台后，系统检查事件、来源时间与证据完整性。输入充足时，冻结的链下神经网络读取偏离、两项独立美元价格和近期交易对历史，建议升级或继续观察。证据缺失时暂缓评分。由值班员决定并记录下一步。
+
+是否第一次使用 Reactive / 第一次写智能合约
+选填。按个人经历分别回答，或留空。
+
+使用 Reactive 最困难的环节
+最难的是证明三条链上三笔不同哈希的交易对应同一笔报价。我们从 Reactscan 找到 Base 回调哈希，再核对 Base 事件保存的源交易哈希和源日志序号 2。另一个难点是区分签名时缺失的行情和后来找回的历史行情。
+
+通过什么渠道知道活动
+选填。如果最先通过训练营得知，可填写 Through Reactive Builder Camp。

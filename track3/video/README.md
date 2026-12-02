@@ -2,7 +2,13 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-## Hackathon submission · public testnets
+## DoraHacks competition film
+
+**[Watch the on-call treasury demo · 1:37](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [Captions, chapters and receipts](treasury-replay/README.md)
+
+A real browser follows the simulated 0.9930 quote through Lasna and Base, opens independent market evidence and downloads the operator’s handoff. The film has English narration and visible English and Chinese captions.
+
+## Earlier walkthrough of the market replay and comparison
 
 **[Watch the 2:30 narrated recording](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@main/track3/video/public/demo.mp4)** · [Download MP4](https://raw.githubusercontent.com/sunshineluyao/reactive-builder-camp-2026/main/track3/video/public/demo.mp4) · [English subtitles](public/demo.en.srt) · [中文字幕](public/demo.zh.srt)
 

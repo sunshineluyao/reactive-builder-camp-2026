@@ -1,40 +1,113 @@
-Reactive PegPulse
-One quote. Three chains. Anyone can verify.
-Sunshine · Sunshine Swarm Superintelligence (3S) Lab
-Reactive Meets AI · Reactive Lasna testnet (5318007)
+CREATE A NEW BUILD / PROJECT PROFILE
+Paste the value below each field label into its matching box. Use the long description in the main editor. Instructions for optional fields are for the person filling out the form.
 
-Public repository
+Name of your Build
+Reactive PegPulse
+
+Brief description of this Build
+Trace a stablecoin alert across three chains and decide whether to wake the treasury team.
+
+Tags
+Reactive Network, DeFi, Stablecoins, AI, Ethereum, Base. Select the closest available tags.
+
+Team Info — team name
+Sunshine Swarm Superintelligence (3S) Lab
+
+Team Info — public representative
+Sunshine
+
+Team Info — team description, if shown
+We build open tools that help community treasuries check cross-chain alerts and pass decisions between shifts.
+
+Upload Logo
+Use PegPulse-logo.png from the submission kit, or download the same PNG.
+https://raw.githubusercontent.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/visual/hero/logo.png
+
+GitHub Repo
 https://github.com/sunshineluyao/reactive-builder-camp-2026
 
-Competition film · 2 min 30 sec
-https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@e3793927f18683f811bf17db4ec07589045ea14d/track3/video/public/demo.mp4
+Video
+https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4
 
-Wallet-free GitHub proof page
+Website
+https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en
+
+Other — public evidence
 https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.md
 
-Interactive reviewer
-https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/review/index.html?lang=en
+X and LinkedIn
+Optional. Leave empty unless you choose to publish a project account.
 
-Ethereum Sepolia · QuoteSource (11155111)
+Contact Info
+Organizer-only field. Enter a contact you monitor in the form if required. Use Sunshine for the public representative.
+
+Describe your Build
+A community treasury volunteer sees one USDC quoted at 0.9930 USDT. Does this warrant waking the next person on call? PegPulse gives the volunteer the source quote, the alert on the receiving chain and independent market observations in one place. They can record a decision and hand the evidence to the next shift.
+
+In the demo, a test publisher supplies two simulated quotes on Ethereum Sepolia. ReactiveAlert subscribes to those events on Reactive Lasna. The control at 0.9990 stays within the 50 basis point band. The 0.9930 quote crosses it, so the contract requests a callback. AlertSink writes one alert on Base Sepolia. Anyone can open the three public transaction receipts and match the destination event to the original transaction and source log 2.
+
+The running browser application checks the evidence before calling a frozen neural network. At signing it lacked independent prices and withheld the score. Replaying the same alert with pre-event dollar prices and pair history yields “keep monitoring.” The volunteer can accept or override the recommendation, request an independent check and export the reason, next action and receipts. Reviewing takes no wallet, signature or gas.
+
+The implementation uses Solidity, Foundry, Python and browser JavaScript. Sunshine signed the public testnet transactions. AI-assisted development contributed code, tests, documentation and the narrated film. Verification included public receipt matching, contract tests, independent recomputation of model outputs and a historical comparison.
+
+[Inspect the signed alert and the three receipts](https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.md).
+
+BUILD SUBMISSION / EVENT QUESTIONS
+After saving the profile, return to the event, select that Build and submit the event form.
+
+Build
+Reactive PegPulse
+
+Track
+Reactive Meets AI
+
+Deployed contract addresses, and which network?
+Reactive Lasna testnet. All three legs use public testnets.
+
+Ethereum Sepolia (11155111) | QuoteSource
 0x738f50d330f3dab04e88c3e30127d2a749b10940
 https://sepolia.etherscan.io/address/0x738f50d330f3dab04e88c3e30127d2a749b10940
+
+Reactive Lasna (5318007) | ReactiveAlert
+0x738f50d330f3dab04e88c3e30127d2a749b10940
+https://lasna.reactscan.net/address/0x738f50d330f3dab04e88c3e30127d2a749b10940
+
+Base Sepolia (84532) | AlertSink
+0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e
+https://sepolia.basescan.org/address/0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e
+
+QuoteSource and ReactiveAlert have the same hexadecimal address on separate chains. Use their respective chain IDs and explorers.
+
+Transaction hashes showing the full loop from origin event to callback
+Triggering quote, 27 November 2026. All three transactions belong to the same event.
+
+Ethereum Sepolia | PriceObserved | 13:38:12 UTC
 0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604
 https://sepolia.etherscan.io/tx/0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604
 
-Reactive Lasna · ReactiveAlert (5318007)
-0x738f50d330f3dab04e88c3e30127d2a749b10940
-https://lasna.reactscan.net/address/0x738f50d330f3dab04e88c3e30127d2a749b10940
+Reactive Lasna | QuoteRouted | 13:38:12 UTC
 0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27
 https://lasna.reactscan.net/tx/0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27
 
-Base Sepolia · AlertSink (84532)
-0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e
-https://sepolia.basescan.org/address/0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e
+Base Sepolia | PriceDeviation | 13:38:14 UTC
 0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602
 https://sepolia.basescan.org/tx/0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602
 
-Observed market replay and historical comparison
-https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/e3793927f18683f811bf17db4ec07589045ea14d/track3/evidence/market/README.md
+Reactscan names the Base callback transaction. Base log 0 records the original Sepolia hash and source log index 2.
 
-AI reviewer findings, five cases and three decision handoffs
-https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/0fafb373c2b27d2f25c3ec78947e259314ce63c9/track3/evidence/ai-review/README.md
+Every Second Counts — full-loop latency
+Optional for our Track 3 entry. If the field asks for text, paste the next paragraph.
+
+We are entering Reactive Meets AI. For this one testnet event, the source and Lasna block timestamps were 13:38:12 UTC and the Base block timestamp was 13:38:14 UTC. Endpoint block-time difference was two seconds. These timestamps have one-second resolution and do not measure typical latency.
+
+How does the running system use AI, if asked?
+After the Base alert, the review desk checks the event ID, source times and evidence completeness. With valid inputs, a frozen off-chain neural network reads the pair deviation, two independent dollar prices and recent pair history and recommends escalation or observation. If evidence is insufficient the gate withholds the score. The operator makes and records the final decision.
+
+Was this your first time building with Reactive? Your first smart contract?
+Optional. Answer the two questions from your own history or leave blank.
+
+What was the hardest part of building with Reactive?
+The hardest part was proving which Base alert belonged to which Sepolia quote. The three transactions have different hashes. We followed the callback hash on Reactscan, then checked that the Base event carried the original Sepolia transaction hash and source log index 2. We also had to distinguish missing market evidence at signing from evidence recovered later.
+
+How did you hear about the buildathon?
+Optional. If the camp was your first source, enter “Through Reactive Builder Camp.” Otherwise enter the source you remember or leave blank.
