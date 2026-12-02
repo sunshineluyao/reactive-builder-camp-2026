@@ -19,6 +19,10 @@ from playwright.sync_api import sync_playwright
 TRACK = Path(__file__).resolve().parents[1]
 PACKET = json.loads((TRACK / "evidence/market/public-context.json").read_text())
 RUN = json.loads((TRACK / "evidence/market/public-assessment.json").read_text())
+PUBLIC_RUN = json.loads((TRACK / "evidence/public-run.json").read_text())
+FILM = ("https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026"
+        "@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/"
+        "PegPulse-Treasury-Replay.mp4")
 
 
 class QuietHTTP(SimpleHTTPRequestHandler):
@@ -225,6 +229,17 @@ class ReviewWorkflow(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.page.emulate_media(media="screen")
                 self.load(lang)
+                heading = self.page.get_by_role("heading", level=1)
+                self.assertEqual(heading.inner_text(), "Would you wake the treasury team?"
+                                 if lang == "en" else "要不要叫醒财库同事？")
+                prompt = self.page.locator("#desk-quote")
+                self.assertIn("0.9930 USDT", prompt.inner_text())
+                self.assertIn("test quote" if lang == "en" else "测试报价", prompt.inner_text())
+                self.assertIn("next shift" if lang == "en" else "下一班", prompt.inner_text())
+                self.assertTrue(prompt.evaluate("e => e.getBoundingClientRect().bottom < innerHeight"))
+                film = self.page.locator("#film-link")
+                self.assertEqual(film.get_attribute("href"), FILM)
+                self.assertIn("1:37" if lang == "en" else "1 分 37 秒", film.inner_text())
                 self.assertTrue(
                     self.page.evaluate(
                         "document.documentElement.scrollWidth <= innerWidth"
@@ -238,6 +253,67 @@ class ReviewWorkflow(unittest.TestCase):
                     self.page.locator("#print-note").inner_text(), rationale
                 )
                 self.assertFalse(self.page.locator("#review-note").is_visible())
+
+    def test_live_recheck_retries_only_unavailable_providers(self):
+        for fault, success in [("null receipt", True), ("null block", True),
+                               ("HTTP 503", True), ("wrong chain", False),
+                               ("wrong block hash", False)]:
+            with self.subTest(fault=fault):
+                self.load()
+                networks = self.page.evaluate("ReceiptProof.networks")
+                providers = {network[key].rstrip("/"): role
+                             for role, network in networks.items()
+                             for key in ("rpc", "fallbackRpc") if key in network}
+                primary = networks["origin"]["rpc"].rstrip("/")
+                backup = networks["origin"]["fallbackRpc"].rstrip("/")
+                backup_calls = []
+
+                def respond(route):
+                    endpoint = route.request.url.rstrip("/")
+                    role = providers[endpoint]
+                    request = route.request.post_data_json
+                    method = request["method"]
+                    if endpoint == backup:
+                        backup_calls.append(method)
+                    receipt = PUBLIC_RUN["receipts"][role]
+                    if method == "eth_chainId":
+                        value = hex(PUBLIC_RUN[role]["chainId"])
+                        if endpoint == primary and fault == "wrong chain":
+                            value = "0x1"
+                    elif method == "eth_getTransactionReceipt":
+                        value = receipt
+                        if endpoint == primary and fault == "null receipt":
+                            value = None
+                        if endpoint == primary and fault == "HTTP 503":
+                            route.fulfill(status=503)
+                            return
+                    else:
+                        self.assertEqual(method, "eth_getBlockByNumber")
+                        index = int(receipt["transactionIndex"], 16)
+                        other_hash = "0x" + "ab" * 32
+                        value = {"hash": receipt["blockHash"], "number": receipt["blockNumber"],
+                                 "timestamp": receipt["logs"][0]["blockTimestamp"],
+                                 "transactions": [other_hash] * index + [receipt["transactionHash"]]}
+                        if endpoint == primary and fault == "null block":
+                            value = None
+                        if endpoint == primary and fault == "wrong block hash":
+                            value["hash"] = other_hash
+                    route.fulfill(json={"jsonrpc": "2.0", "id": request["id"], "result": value})
+
+                self.page.route("https://**/*", respond)
+                try:
+                    self.page.locator("#live-check").click()
+                    if success:
+                        self.page.locator("#mode").filter(has_text="RPC verified").wait_for()
+                        self.assertEqual(backup_calls, ["eth_chainId", "eth_getTransactionReceipt",
+                                                        "eth_getBlockByNumber"])
+                    else:
+                        reason = "another network" if fault == "wrong chain" else "no longer canonical"
+                        self.page.locator("#live-progress").filter(has_text=reason).wait_for()
+                        self.assertIn("Offline", self.page.locator("#mode").inner_text())
+                        self.assertEqual(backup_calls, [])
+                finally:
+                    self.page.unroute("https://**/*", respond)
 
 
 if __name__ == "__main__":

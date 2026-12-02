@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 48 48" role="img">
+  <title>Reactive PegPulse</title>
+  <rect width="48" height="48" rx="10" fill="#100e21" />
+  <g transform="translate(6 6)">
+    <circle cx="18" cy="18" r="17" fill="#102c37" stroke="#48efda" stroke-width="1.7" />
+    <path d="M2 19 H10 L14 12 L19 26 L24 10 L27 19 H34" stroke="#48efda" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="31" cy="6" r="3.7" fill="#ffca69" stroke="#102633" stroke-width="1.5" />
+  </g>
+</svg>

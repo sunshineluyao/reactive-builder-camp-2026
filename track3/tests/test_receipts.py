@@ -179,6 +179,51 @@ class ReceiptVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(verifier.VerificationError, "another network"):
             verifier.verify_run(data, request_rpc=wrong_network)
 
+    def test_default_rpc_restarts_whole_leg_on_missing_receipt_block_or_transport(self):
+        data = public_copy()
+        read = rpc_from(data)
+        network = verifier.engine("manifest", run=data)["networks"]["origin"]
+        for missing in ("eth_getTransactionReceipt", "eth_getBlockByNumber", "transport"):
+            calls = []
+            def unavailable(url, role, method, params):
+                if role == "origin":
+                    calls.append((url, method))
+                    if url == network["rpc"]:
+                        if missing == "transport":
+                            raise verifier.RpcUnavailable("Provider unreachable")
+                        if method == missing:
+                            return None
+                return read(url, role, method, params)
+            with self.subTest(missing=missing):
+                result, _ = verifier.verify_run(data, request_rpc=unavailable)
+                self.assertEqual(result["verification"], "public-rpc-verified")
+                self.assertEqual([m for url, m in calls if url == network["fallbackRpc"]],
+                                 ["eth_chainId", "eth_getTransactionReceipt", "eth_getBlockByNumber"])
+
+    def test_rpc_override_and_conflicting_default_proof_never_switch_providers(self):
+        data = public_copy()
+        read = rpc_from(data)
+        primary = verifier.engine("manifest", run=data)["networks"]["origin"]["rpc"]
+        cases = (("https://example.org/my-rpc", "missing", "confirmed"),
+                 (primary, "wrong_chain", "another network"), (primary, "wrong_block", "canonical"))
+        for url, failure, expected in cases:
+            calls = []
+            def inconsistent(current, role, method, params):
+                if role == "origin":
+                    calls.append(current)
+                    if current == url:
+                        if failure == "missing" and method == "eth_getTransactionReceipt":
+                            return None
+                        if failure == "wrong_chain" and method == "eth_chainId":
+                            return "0x1"
+                        if failure == "wrong_block" and method == "eth_getBlockByNumber":
+                            return dict(read(current, role, method, params), hash=OTHER_HASH)
+                return read(current, role, method, params)
+            overrides = {"origin": url} if failure == "missing" else None
+            with self.subTest(failure=failure), self.assertRaisesRegex(verifier.VerificationError, expected):
+                verifier.verify_run(data, endpoints=overrides, request_rpc=inconsistent)
+            self.assertEqual(set(calls), {url})
+
     def test_cli_exit_codes_and_snapshot_output(self):
         with tempfile.TemporaryDirectory() as name:
             work = Path(name)

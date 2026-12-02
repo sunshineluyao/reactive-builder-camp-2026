@@ -6,6 +6,7 @@
   const ai = window.StablecoinAI;
   const handoff = window.PegPulseHandoff;
   const $ = id => document.getElementById(id);
+  const deskIntro = $('desk-quote').textContent;
   const scenarios = Array.from(document.querySelectorAll('[data-kind]'));
   const names = {origin:'Origin quote', reactive:'Reactive evaluation', destination:'Destination callback'};
   const events = {origin:'PriceObserved', reactive:'QuoteRouted', destination:'PriceDeviation'};
@@ -86,6 +87,7 @@
     $('result-type').textContent = text('Queue decision');
     $('snapshot').hidden = true;
     $('legs').replaceChildren(element('li','empty','Awaiting matched receipts.'));
+    $('desk-quote').textContent = deskIntro;
     for (const id of ['price','distance','count']) $(id).textContent = '—';
     $('queue').textContent = text('Awaiting evidence');
     $('evidence-id').textContent = text('Awaiting matched receipts');
@@ -204,7 +206,9 @@
     const a = result.alert;
     status(...modes[mode],mode);
     $('snapshot').hidden = true;
-    $('price').textContent = (a.priceBps / 10000).toFixed(4);
+    const quote = (a.priceBps / 10000).toFixed(4);
+    $('price').textContent = quote;
+    $('desk-quote').textContent = text('This test quote offers ' + quote + ' USDT for 1 USDC. Check the receipts and dollar prices, then leave a decision for the next shift.');
     $('distance').textContent = (Math.abs(a.priceBps - 10000) / 100).toFixed(2) + '%';
     $('count').textContent = '3 / 3';
     $('queue').textContent = text('1 unique alert');
@@ -220,13 +224,22 @@
     document.querySelector('.review-task').hidden = false;
     assess(mode === 'local' ? 'corroborated' : 'absent');
   }
-  async function rpc(role, method, params) {
-    const response = await fetch(proof.networks[role].rpc,{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),
-      signal:AbortSignal.timeout(18000)
-    });
-    if (!response.ok) throw Error(proof.networks[role].name + ' RPC returned HTTP ' + response.status + '.');
+  async function rpc(role, method, params, endpoint) {
+    let response;
+    try {
+      response = await fetch(endpoint,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),
+        signal:AbortSignal.timeout(18000)
+      });
+    } catch {
+      throw new proof.RpcUnavailableError(proof.networks[role].name + ' RPC could not complete ' + method + '.');
+    }
+    if (!response.ok) {
+      const message = proof.networks[role].name + ' RPC returned HTTP ' + response.status + '.';
+      if ([408,429].includes(response.status) || response.status >= 500) throw new proof.RpcUnavailableError(message);
+      throw new Error(message);
+    }
     const answer = await response.json();
     if (answer?.jsonrpc !== '2.0' || answer.id !== 1 || answer.error || !Object.hasOwn(answer,'result')) {
       throw Error(proof.networks[role].name + ' RPC could not complete ' + method + '.');
@@ -270,7 +283,7 @@
       } else {
         status('Checking public testnets','Requesting chain IDs, transaction receipts and block inclusion from three RPCs.','waiting');
         try {
-          const {result} = await proof.fetchPublic(run,rpc);
+          const {result} = await proof.fetchPublic(run,rpc,true);
           if (current === epoch) accept(result,'live');
         } catch (error) {
           if (current !== epoch) return;
@@ -288,7 +301,7 @@
     $('live-check').disabled = true;
     $('live-progress').textContent = text('Checking public testnets');
     try {
-      const {result:canonical} = await proof.fetchPublic(publishedRun,rpc);
+      const {result:canonical} = await proof.fetchPublic(publishedRun,rpc,true);
       if (current !== epoch) return;
       if (canonical.alert.evidenceId !== active.alert.evidenceId || canonical.alert.observedAt !== active.alert.observedAt ||
           canonical.alert.priceBps !== active.alert.priceBps || proof.roles.some(role => canonical.legs[role].blockHash !== active.legs[role].blockHash)) {

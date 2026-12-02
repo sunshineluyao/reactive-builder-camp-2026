@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: MIT
 window.PegPulseMessages = [
-  ["Watch the 2:30 demo", "观看 2 分 30 秒演示"],
+  ["Watch the 1:37 treasury demo", "观看 1 分 37 秒财库演示"],
+  ["Community treasury · USDC / USDT", "社区财库 · USDC / USDT"],
+  ["Would you wake the treasury team?", "要不要叫醒财库同事？"],
+  ["You're on call. Check the quote against its receipts and dollar prices, then leave a decision for the next shift.", "今天你值班。核对报价的链上回执和两种代币的美元价格，再给下一班留下处理决定。"],
+  ["This test quote offers {0} USDT for 1 USDC. Check the receipts and dollar prices, then leave a decision for the next shift.", "这笔测试报价是 1 USDC 兑 {0} USDT。核对链上回执和两种代币的美元价格，再给下一班留下处理决定。"],
+  ["Record your decision", "记录你的决定"],
   ["Recheck live chain inclusion", "通过公网 RPC 重新核验上链记录"],
   ["Archived exchange prices", "历史交易所行情"],
   ["Evidence at signing", "签名时可用的证据"],
@@ -12,7 +17,6 @@ window.PegPulseMessages = [
   ["Archived market evidence could not be validated.", "无法核验历史市场数据。"],
   ["Live check unavailable. The displayed receipts are the saved snapshot.", "本次实时核验未完成，当前显示已保存的回执快照。"],
   ["Treasury reviewer", "社区财库复核"],
-  ["Would you page the treasury?", "你会通知财库团队吗？"],
   ["Open the Base receipt, compare the two dollar prices and choose what you would do with this alert.", "查看 Base 回执，对照两项美元参考价，决定如何处理这条告警。"],
   ["Keep monitoring", "继续观察"],
   ["Escalate now", "立即升级复核"],

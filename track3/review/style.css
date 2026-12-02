@@ -15,5 +15,8 @@
 .decision-note label{display:block;margin-top:.7rem;font-size:.9rem;font-weight:600}.decision-note textarea{display:block;width:100%;max-width:100%;padding:.45rem .6rem;border:1px solid #aebdb1;border-radius:5px;font:inherit;resize:vertical}.decision-note textarea:focus-visible{outline:3px solid #6850a5;outline-offset:2px}
 
 .print-reason{display:none}
+#desk-quote{max-width:60ch;margin-top:.55rem;color:var(--muted)}
+.page-head h1{text-wrap:balance}
+@media(min-width:521px){.page-head>.top-actions{flex-shrink:0;max-width:32%}}
 @media print{.decision-note textarea,.decision-note label{display:none}.print-reason:has(#print-note:not(:empty)){display:block;margin-top:.6rem}#print-note{white-space:pre-wrap;overflow-wrap:anywhere}}
 @media(max-width:370px){.mast-inner{height:auto;min-height:53px;flex-wrap:wrap;padding-block:6px;gap:4px 8px}}

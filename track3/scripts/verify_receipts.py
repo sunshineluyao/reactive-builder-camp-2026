@@ -16,7 +16,7 @@ import os
 import subprocess
 import sys
 import tempfile
-from urllib import error, parse, request
+from urllib import parse, request
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / "review" / "receipts.js"
@@ -45,6 +45,10 @@ class VerificationError(ValueError):
     """A manifest or receipt is missing, inconsistent or unconfirmed."""
 
 
+class RpcUnavailable(VerificationError):
+    """The provider could not supply the requested chain data."""
+
+
 def engine(action, **values):
     try:
         result = subprocess.run(
@@ -69,8 +73,8 @@ def rpc_result(url, role, method, params):
     try:
         with request.urlopen(req, timeout=18) as response:
             body = response.read(SIZE_LIMIT + 1)
-    except (OSError, ValueError, error.URLError) as exc:
-        raise VerificationError(f"{role} RPC could not complete {method}.") from exc
+    except OSError as exc:
+        raise RpcUnavailable(f"{role} RPC could not complete {method}.") from exc
     if len(body) > SIZE_LIMIT:
         raise VerificationError(f"{role} RPC response exceeds the size limit.")
     try:
@@ -95,6 +99,8 @@ def fetch_leg(role, coordinates, url, call):
     if chain_id != coordinates["chainId"]:
         raise VerificationError(f"{role} RPC belongs to another network.")
     receipt = call(url, role, "eth_getTransactionReceipt", [coordinates["txHash"]])
+    if receipt is None:
+        raise RpcUnavailable(f"No confirmed {role} receipt with a block number.")
     if not isinstance(receipt, dict) or not isinstance(receipt.get("blockNumber"), str):
         raise VerificationError(f"No confirmed {role} receipt with a block number.")
     number = receipt["blockNumber"]
@@ -105,7 +111,21 @@ def fetch_leg(role, coordinates, url, call):
     except ValueError as exc:
         raise VerificationError(f"{role} receipt block number is invalid.") from exc
     block = call(url, role, "eth_getBlockByNumber", [number, False])
+    if block is None:
+        raise RpcUnavailable(f"No canonical {role} block returned for the receipt.")
     return {"eth_chainId": chain, "eth_getTransactionReceipt": receipt, "eth_getBlockByNumber": block}
+
+
+def fetch_public_leg(role, coordinates, network, override, call):
+    if override:
+        return fetch_leg(role, coordinates, override, call)
+    try:
+        return fetch_leg(role, coordinates, network["rpc"], call)
+    except RpcUnavailable:
+        if not network.get("fallbackRpc"):
+            raise
+    # A second provider must independently supply the chain, receipt and canonical block.
+    return fetch_leg(role, coordinates, network["fallbackRpc"], call)
 
 
 def verify_run(data, *, offline=False, endpoints=None, request_rpc=rpc_result):
@@ -119,8 +139,8 @@ def verify_run(data, *, offline=False, endpoints=None, request_rpc=rpc_result):
     else:
         endpoints = endpoints or {}
         with ThreadPoolExecutor(max_workers=3) as pool:
-            pending = {role: pool.submit(fetch_leg, role, run[role],
-                                        endpoints.get(role) or networks[role]["rpc"], request_rpc)
+            pending = {role: pool.submit(fetch_public_leg, role, run[role],
+                                        networks[role], endpoints.get(role), request_rpc)
                        for role in ROLES}
             responses = {role: pending[role].result() for role in ROLES}
         summary = engine("live", run=run, responses=responses)
@@ -153,16 +173,24 @@ def save_snapshot(path, data, bodies, verification):
             temporary.unlink(missing_ok=True)
 
 
+def add_rpc_options(parser):
+    for role in ROLES:
+        parser.add_argument(f"--{role}-rpc", metavar="URL", help=f"override the {role} RPC used for public verification")
+
+
+def rpc_overrides(args):
+    return {role: url for role in ROLES if (url := getattr(args, role + "_rpc"))}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("manifest", type=Path, help="version 1 evidence manifest")
     parser.add_argument("--offline", action="store_true", help="inspect saved receipts without proving public inclusion")
     parser.add_argument("--json", action="store_true", help="print machine-readable verification results")
     parser.add_argument("--save-snapshot", metavar="PATH", type=Path, help="write a portable manifest with the raw receipts")
-    for role in ROLES:
-        parser.add_argument(f"--{role}-rpc", metavar="URL", help=f"override the {role} RPC used for public verification")
+    add_rpc_options(parser)
     args = parser.parse_args()
-    overrides = {role: getattr(args, role+"_rpc") for role in ROLES if getattr(args, role+"_rpc")}
+    overrides = rpc_overrides(args)
     try:
         if args.manifest.stat().st_size > SIZE_LIMIT:
             raise VerificationError("Evidence manifest exceeds the 8 MiB size limit.")

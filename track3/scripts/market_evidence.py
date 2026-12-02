@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from verify_receipts import verify_run
+from verify_receipts import add_rpc_options, rpc_overrides, verify_run
 
 TRACK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TRACK / "model"))
@@ -127,9 +127,10 @@ def output(path, value, refresh):
         raise ValueError(f"Reproduction mismatch in {path.name}")
 
 
-def event_replay(refresh=False, live=False, manifest=None):
+def event_replay(refresh=False, live=False, manifest=None, *, endpoints=None):
     proof, _ = verify_run(
-        json.loads((manifest or (EVIDENCE.parent / "public-run.json")).read_text()), offline=not live
+        json.loads((manifest or (EVIDENCE.parent / "public-run.json")).read_text()),
+        offline=not live, endpoints=endpoints,
     )
     if live and proof["verification"] != "public-rpc-verified":
         raise ValueError("Live assessment requires a public alert in canonical blocks")
@@ -204,7 +205,11 @@ if __name__ == "__main__":
         "--live", action="store_true", help="recheck the chains, fetch markets and run the model"
     )
     parser.add_argument("--run", type=Path, help="a public receipt manifest for --live")
+    add_rpc_options(parser)
     args = parser.parse_args()
+    endpoints = rpc_overrides(args)
     if args.run and not args.live:
         parser.error("--run requires --live")
-    print(json.dumps(event_replay(args.refresh, args.live, args.run), indent=2))
+    if endpoints and not args.live:
+        parser.error("RPC overrides require --live")
+    print(json.dumps(event_replay(args.refresh, args.live, args.run, endpoints=endpoints), indent=2))

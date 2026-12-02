@@ -78,10 +78,12 @@ class MarketReplayTests(unittest.TestCase):
                 market,
                 "verify_run",
                 return_value=({"alert": archive, "verification": "public-rpc-verified"}, None),
-            ),
+            ) as verify,
             patch.object(market, "get_record", side_effect=OSError("service unavailable")),
         ):
-            row = market.event_replay(live=True)
+            endpoints = {"origin": "https://example.org/sepolia"}
+            row = market.event_replay(live=True, endpoints=endpoints)
+            self.assertEqual(verify.call_args.kwargs["endpoints"], endpoints)
             self.assertFalse(row["marketDecision"]["inferenceRan"])
             self.assertEqual(row["marketStatus"], "provider-unavailable")
         with self.assertRaisesRegex(ValueError, "requires a public alert"):

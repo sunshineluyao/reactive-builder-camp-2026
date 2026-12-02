@@ -4,9 +4,9 @@
   'use strict';
   const roles = ['origin', 'reactive', 'destination'];
   const networks = {
-    origin: {id:11155111, name:'Ethereum Sepolia', rpc:'https://ethereum-sepolia-rpc.publicnode.com', explorer:'https://sepolia.etherscan.io'},
+    origin: {id:11155111, name:'Ethereum Sepolia', rpc:'https://sepolia.gateway.tenderly.co', fallbackRpc:'https://ethereum-sepolia.publicnode.com', explorer:'https://sepolia.etherscan.io'},
     reactive: {id:5318007, name:'Reactive Lasna', rpc:'https://lasna-rpc.rnk.dev/', explorer:'https://lasna.reactscan.net'},
-    destination: {id:84532, name:'Base Sepolia', rpc:'https://sepolia.base.org', explorer:'https://sepolia.basescan.org'}
+    destination: {id:84532, name:'Base Sepolia', rpc:'https://base-sepolia-rpc.publicnode.com', fallbackRpc:'https://sepolia.base.org', explorer:'https://sepolia.basescan.org'}
   };
   const mask = (1n << 64n) - 1n;
   const rotations = [0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14];
@@ -164,27 +164,40 @@
     const position=quantity(receipt.transactionIndex,role+' receipt transaction position');
     requireThat(typeof block.transactions[position]==='string' && block.transactions[position].toLowerCase()===transaction,role+' transaction position does not match the canonical block.');
   }
-  async function fetchPublic(input, rpc) {
+  class RpcUnavailableError extends Error {}
+
+  async function fetchPublic(input, rpc, useFallback = false) {
     const run=manifest(input);
     requireThat(run.mode==='public-testnet','Choose a public-testnet manifest for live verification.');
     const receipts={};
     let sourceBlockTime;
-    await Promise.all(roles.map(async role=>{
-      const chainId=await rpc(role,'eth_chainId',[]);
+    async function readLeg(role, endpoint) {
+      const chainId=await rpc(role,'eth_chainId',[],endpoint);
       requireThat(quantity(chainId,role+' RPC chain ID')===run[role].chainId,role+' RPC belongs to another network.');
-      const receipt=await rpc(role,'eth_getTransactionReceipt',[run[role].txHash]);
-      requireThat(receipt,'No confirmed '+role+' receipt yet.');
+      const receipt=await rpc(role,'eth_getTransactionReceipt',[run[role].txHash],endpoint);
+      if (receipt === null) throw new RpcUnavailableError('No confirmed '+role+' receipt yet.');
+      selectLog(role,run[role],receipt,run.origin.txHash);
       const n=quantity(receipt.blockNumber,role+' receipt block number');
-      const block=await rpc(role,'eth_getBlockByNumber',['0x'+n.toString(16),false]);
+      const block=await rpc(role,'eth_getBlockByNumber',['0x'+n.toString(16),false],endpoint);
+      if (block === null) throw new RpcUnavailableError('No confirmed '+role+' block yet.');
       verifyBlock(receipt,block,role);
       if (role==='origin') sourceBlockTime=quantity(block.timestamp,'canonical origin block timestamp');
       receipts[role]=receipt;
+    }
+    await Promise.all(roles.map(async role=>{
+      const network=networks[role];
+      try {
+        await readLeg(role,network.rpc);
+      } catch (error) {
+        if (!useFallback || !network.fallbackRpc || !(error instanceof RpcUnavailableError)) throw error;
+        await readLeg(role,network.fallbackRpc);
+      }
     }));
     const result=verify(run,receipts);
     requireThat(result.alert.observedAt===sourceBlockTime,'Origin quote time differs from its canonical block timestamp.');
     return {result,receipts};
   }
-  const api={roles,networks,signatures,topics,keccak,eventId,manifest,readQuote,verify,verifyBlock,fetchPublic};
+  const api={roles,networks,signatures,topics,keccak,eventId,manifest,readQuote,verify,verifyBlock,fetchPublic,RpcUnavailableError};
   if (typeof module==='object' && module.exports) module.exports=api;
   else root.ReceiptProof=api;
 })(globalThis);

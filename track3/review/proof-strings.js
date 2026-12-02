@@ -37,5 +37,6 @@ window.PegPulseMessages.push(
   ["{0} transaction position does not match the canonical block.", "{0} 的交易位置与规范区块不同。"],
   ["{0} RPC belongs to another network.", "{0} 的 RPC 属于另一个网络。"],
   ["No confirmed {0} receipt yet.", "暂未找到 {0} 已确认的回执。"],
+  ["No confirmed {0} block yet.", "暂未取得 {0} 的已确认区块。"],
   ["Failed to fetch", "网络请求未完成"]
 );
