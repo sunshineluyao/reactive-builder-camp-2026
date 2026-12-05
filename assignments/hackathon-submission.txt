@@ -42,17 +42,33 @@ X / LinkedIn
 如平台要求，在仅组织者可见的字段填写本人会查看的联系方式。对外展示使用 Sunshine。
 
 项目详细介绍
-社区财库值班员看到 1 USDC 只能换到 0.9930 USDT，现在该叫醒同事吗？PegPulse 把已签名的报价、由此产生的告警和独立行情放在一起。值班员可以把判断、理由和证据交给下一班。
+## 一条异常报价，值得叫醒财库同事吗？
 
-Ethereum Sepolia 上的测试合约发布两笔模拟报价。Reactive Lasna 上的 ReactiveAlert 订阅事件。0.9990 在 50 个基点的阈值内。0.9930 低于平价 70 个基点，触发回调。Base Sepolia 上的 AlertSink 写入一条告警。Base 日志 0 保留源交易哈希和源日志序号 2。预言机提供价格，Reactive 判断事件并请求回调。
+社区财库值班员看到一笔测试报价，**1 USDC 只能换到 0.9930 USDT**。是其中一种稳定币偏离了美元锚定价，还是只有这一笔报价异常？Reactive PegPulse 让值班员先核查证据，再决定要不要通知接班人。
 
-在同一笔告警中隐藏一个美元价格，先给智能体零次查询，再允许一次。智能体按规则选择交易所并记录原因。归档回放补回 Bitstamp 的 USDC/USD 收盘价 0.999870 美元，距告警 12 秒。取得两项独立美元价格及交易对历史后，冻结神经网络建议继续观察。若隐藏两种价格，或模拟数据源故障，关键输入仍然缺失时就暂缓评分。原始签名时也暂缓评分，历史行情是事后找回的。
+[观看 2 分 12 秒演示](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4) · [试用中文值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=zh&view=lookup#lookup) · [核对三笔回执](https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.zh-CN.md)
 
-值班员可以采纳建议、覆写判断或请求补证，再导出理由、查询记录和三笔回执。中英文值班台无需钱包。它支持可复核的归档回放，也可直接查询交易所历史接口。影片中展示的值班选择均为演示示例。
+### 一笔报价如何成为跨链告警
 
-链上路径使用 Solidity 和 Foundry。浏览器 JavaScript 执行取证与神经网络推理，Python 独立核对回执及市场输入。Sunshine 签署了原测试网交易。AI 工具协助编写代码、测试、文档和解说。团队测试了查询成功、失败、额度用尽的情况，并核对三链回执。
+1. **Ethereum Sepolia 发布报价。** QuoteSource 在演示中扮演价格预言机，发布两笔模拟报价。对照价 **0.9990** 仍在 50 个基点的阈值内。[查看 0.9930 触发报价的源交易](https://sepolia.etherscan.io/tx/0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604)
+2. **Reactive Lasna 判断是否触发。** ReactiveAlert 订阅源链事件。**0.9930** 低于平价 70 个基点，因此合约请求回调。[查看 Reactive 交易](https://lasna.reactscan.net/tx/0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27)
+3. **Base Sepolia 记录一条告警。** AlertSink 在 **Base 日志 0** 写入告警。该记录保留了原始 Sepolia 交易哈希及**源日志序号 2**，可据此确认是哪笔报价触发了告警。[查看回调回执](https://sepolia.basescan.org/tx/0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602)
 
-[查看三笔交易](https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.zh-CN.md) · [试用一次查询值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=zh&view=lookup#lookup)
+### 一次价格查询能改变什么？
+
+签名时缺少独立美元参考价，模型暂缓评分。现在可以用事后找回的同期行情，在同一条告警上比较三种结果。
+
+- **零次查询。** 隐藏 USDC/USD，模型继续暂缓评分。
+- **一次查询。** 智能体选择 Bitstamp 并记录理由，找回告警前 12 秒的 USDC/USD 收盘价 **0.999870 美元**。结合已有的 USDT/USD 参考价和交易对历史行情，冻结神经网络建议**继续观察**。
+- **仍有价格待核查。** 隐藏两种价格或模拟交易所故障，一次尝试就会用完额度。只要仍缺必要价格，模型就暂缓评分。
+
+### 接班人能看到什么？
+
+值班员可以**升级告警**、**继续观察**或**请求独立核查**。可下载的交接单保留判断、理由、查询记录和全部三笔回执。中英文值班台无需连接钱包，支持读取归档证据，也可直接查询交易所历史接口。
+
+### 实现与验证
+
+Solidity 实现链上合约，Foundry 测试合约行为，JavaScript 在浏览器中选择证据并运行神经网络，Python 核对回执并复原行情输入。测试覆盖查询成功、数据源故障和单次查询上限。**Sunshine** 签署了测试网交易。AI 工具协助编写代码、测试、文档和解说，影片中的值班判断为脚本化演示。
 
 第二屏 · 正式参赛
 创建项目页后，回到活动表单，选择这个项目并正式提交。
