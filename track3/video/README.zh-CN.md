@@ -4,9 +4,9 @@
 
 ## DoraHacks 正式参赛录像
 
-**[观看财库值班录屏 · 1 分 37 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [字幕、操作时间点与回执](treasury-replay/README.md)
+**[观看财库值班录屏 · 2 分 12 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4)** · [字幕、操作时间点与回执](one-lookup/README.md)
 
-从 0.9930 的模拟报价开始，跟随真实浏览器操作找到 Lasna 判断与 Base 回调，再由值班员核对行情、下载交接单。英文解说，内嵌中英字幕。
+在 1 分 05 秒处隐藏一项美元价格，再决定是否给智能体一次查询。录像在真实值班台展示归档取证、人工覆写和数据源故障。配英语解说及中英双语字幕。
 
 ## 历史演示 · 市场回放与对照结果
 

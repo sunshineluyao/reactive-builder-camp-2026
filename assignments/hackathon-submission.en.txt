@@ -5,7 +5,7 @@ Name of your Build
 Reactive PegPulse
 
 Brief description of this Build
-Trace a stablecoin alert across three chains and decide whether to wake the treasury team.
+Give a treasury agent one price lookup, then decide whether a stablecoin alert warrants waking the next shift.
 
 Tags
 Reactive Network, DeFi, Stablecoins, AI, Ethereum, Base. Select the closest available tags.
@@ -27,10 +27,10 @@ GitHub Repo
 https://github.com/sunshineluyao/reactive-builder-camp-2026
 
 Video
-https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4
+https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4
 
 Website
-https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en
+https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=en&view=lookup#lookup
 
 Other — public evidence
 https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.md
@@ -42,15 +42,17 @@ Contact Info
 Organizer-only field. Enter a contact you monitor in the form if required. Use Sunshine for the public representative.
 
 Describe your Build
-A community treasury volunteer sees one USDC quoted at 0.9930 USDT. Does this warrant waking the next person on call? PegPulse gives the volunteer the source quote, the alert on the receiving chain and independent market observations in one place. They can record a decision and hand the evidence to the next shift.
+One USDC buys only 0.9930 USDT. A community treasury volunteer has to decide whether to wake someone up. PegPulse puts the signed quote, the alert it caused and independent market observations in one place. The volunteer can leave the next shift a decision, a reason and the evidence.
 
-In the demo, a test publisher supplies two simulated quotes on Ethereum Sepolia. ReactiveAlert subscribes to those events on Reactive Lasna. The control at 0.9990 stays within the 50 basis point band. The 0.9930 quote crosses it, so the contract requests a callback. AlertSink writes one alert on Base Sepolia. Anyone can open the three public transaction receipts and match the destination event to the original transaction and source log 2.
+A test publisher on Ethereum Sepolia supplies two simulated quotes. ReactiveAlert subscribes on Reactive Lasna. The 0.9990 control stays inside the 50 basis point band. The 0.9930 quote falls 70 basis points below parity and triggers a callback. AlertSink records one alert on Base Sepolia. Base log 0 points back to the source transaction and log 2. An oracle supplies a price. Reactive evaluates the event and requests the callback.
 
-The running browser application checks the evidence before calling a frozen neural network. At signing it lacked independent prices and withheld the score. Replaying the same alert with pre-event dollar prices and pair history yields “keep monitoring.” The volunteer can accept or override the recommendation, request an independent check and export the reason, next action and receipts. Reviewing takes no wallet, signature or gas.
+Try the same signed alert with one price hidden. Give the evidence agent zero lookups, then one. Its rule chooses which exchange to query and records why. In the archived replay it retrieves a Bitstamp USDC/USD close of $0.999870 from 12 seconds before the alert. With both independent prices and prior pair history available, the frozen neural network recommends monitoring. Hide both prices or simulate a source outage and the score stays withheld when a required input remains missing. The original signed run also withheld its score. The market observations were recovered later.
 
-The implementation uses Solidity, Foundry, Python and browser JavaScript. Sunshine signed the public testnet transactions. AI-assisted development contributed code, tests, documentation and the narrated film. Verification included public receipt matching, contract tests, independent recomputation of model outputs and a historical comparison.
+The visitor can agree, override or request verification, then export the reason, lookup record and three receipts. The bilingual desk runs in a browser without a wallet. It supports a verifiable archive and a direct historical exchange request. All human decisions in the film are demonstration choices.
 
-[Inspect the signed alert and the three receipts](https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.md).
+Solidity and Foundry implement and test the on-chain path. Browser JavaScript runs evidence selection and neural inference. Python independently checks the receipts and reconstructs the market inputs. Sunshine signed the original testnet transactions. AI-assisted development contributed to implementation, tests, documentation and narration. We tested successful, failed and over-budget evidence requests and matched the public receipts.
+
+[Inspect the three transactions](https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.md) · [Try the one-lookup desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=en&view=lookup#lookup)
 
 BUILD SUBMISSION / EVENT QUESTIONS
 After saving the profile, return to the event, select that Build and submit the event form.
@@ -101,13 +103,13 @@ Optional for our Track 3 entry. If the field asks for text, paste the next parag
 We are entering Reactive Meets AI. For this one testnet event, the source and Lasna block timestamps were 13:38:12 UTC and the Base block timestamp was 13:38:14 UTC. Endpoint block-time difference was two seconds. These timestamps have one-second resolution and do not measure typical latency.
 
 How does the running system use AI, if asked?
-After the Base alert, the review desk checks the event ID, source times and evidence completeness. With valid inputs, a frozen off-chain neural network reads the pair deviation, two independent dollar prices and recent pair history and recommends escalation or observation. If evidence is insufficient the gate withholds the score. The operator makes and records the final decision.
+After a signed Base alert, a rule-based evidence agent uses the missing dollar references and direction of the pair quote to select at most one exchange. It records its rationale, query time window, response or failure, and remaining gaps. With adequate independent references and prior pair history, a frozen neural network uses four features to recommend observation or escalation. An evidence gate withholds the score when required inputs are missing. The treasury volunteer owns the final decision and can export a disagreement with the model.
 
 Was this your first time building with Reactive? Your first smart contract?
 Optional. Answer the two questions from your own history or leave blank.
 
 What was the hardest part of building with Reactive?
-The hardest part was proving which Base alert belonged to which Sepolia quote. The three transactions have different hashes. We followed the callback hash on Reactscan, then checked that the Base event carried the original Sepolia transaction hash and source log index 2. We also had to distinguish missing market evidence at signing from evidence recovered later.
+The hardest part was tracing a single quote across three different transaction hashes. Base log 0 retains the original Sepolia hash and source log index 2, and Reactscan identifies the destination callback. Then we had to keep evidence available at signing separate from market prices recovered later. The new trial makes that distinction visible and spends the single lookup even when a source fails.
 
 How did you hear about the buildathon?
 Optional. If the camp was your first source, enter “Through Reactive Builder Camp.” Otherwise enter the source you remember or leave blank.

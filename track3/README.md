@@ -10,7 +10,7 @@ Sunshine · Sunshine Swarm Superintelligence (3S) Lab
 
 一个社区财库的值班员看到 1 USDC 只能换到 0.9930 USDT，要不要叫醒同事？打开值班台可以核对报价、查看触发的 Base 告警和外部美元参考价，再把处理理由交给下一班。项目用测试合约模拟报价，三条链上的执行均可独立核验。
 
-**[观看财库值班录屏 · 1 分 37 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [打开值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=zh) · [三笔原始回执](evidence/public-run.json) · [流程图](architecture.png) · [双语字幕与录制说明](video/treasury-replay/README.md)
+**[观看财库值班录屏 · 2 分 12 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4)** · [打开值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=zh&view=lookup#lookup) · [三笔原始回执](evidence/public-run.json) · [流程图](architecture.png) · [双语字幕与录制说明](video/one-lookup/README.md)
 
 [11 月 29 日营内 Demo Day · 展示与模拟问答（4 分 40 秒）](demo-day/README.md) · [含双语备注的 PowerPoint](demo-day/Reactive-PegPulse-Demo-Day.pptx)
 
@@ -21,6 +21,12 @@ Sunshine · Sunshine Swarm Superintelligence (3S) Lab
 如需指定自己的只读 RPC，可在下方两个在线命令后添加 `--origin-rpc`、--reactive-rpc 或 `--destination-rpc` 和对应地址。默认公共节点暂时无法返回完整回执时，核验器可改用备用节点。回执与链上记录冲突时会终止核验。
 
 小型社区财库可以用浏览器查源交易、Reactive 执行和目标回调，无需钱包和 gas。通过公开可复核的证据和双语材料，项目以包容参与和透明问责为设计方向。[联合国目标 10.2](https://sdgs.un.org/goals/goal10) · [联合国目标 16.6](https://sdgs.un.org/goals/goal16)
+
+## 取证智能体怎样使用一次查询
+
+观众可在决策输入中隐藏一个或两个美元参考价，将查询额度设为零或一。规则根据缺失项及签名报价的偏离方向选择来源。若报价低于平价且两价均缺，先核查 USDC。单次成功查询最多补齐一个价格，另一项仍缺时，模型继续暂缓评分。请求超时或模拟故障同样会消耗一次额度。
+
+默认回放会检查所选交易所归档响应的 SHA-256 摘要。选择**交易所历史接口**时，浏览器向所选交易所直接发起一次历史查询，只接受早于告警、距告警不超过五分钟且有成交的分钟收盘价。额度统计本轮规则主动发起的取证请求。公开演示另附完整参考数据，供两价均可见时对照。值班员最终拍板，导出的交接单包含取证前后结果、尚缺的证据和原交易回执。[规则代码](review/lookup.js) · [规则测试](tests/lookup.test.js) · [浏览器场景](tests/review_workflow.py)
 
 ## Reactive 怎样补充价格预言机
 

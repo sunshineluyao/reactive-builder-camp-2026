@@ -4,7 +4,7 @@
 
 **Would you page the treasury over a 0.9930 quote?** The contract recorded one alert on Base. At signing the model withheld its score. With archived market prices for that instant, it recommended **continue observing**. The quote was simulated and the three transactions settled on public testnets.
 
-[Watch the treasury demo · 1:37](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4) · [Open the interactive treasury desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en)
+[Watch the treasury demo · 2:12](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4) · [Open the interactive treasury desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=en&view=lookup#lookup)
 
 | November 27, 2026 (UTC) | What happened | Open the receipt |
 |---|---|---|
@@ -15,6 +15,12 @@
 The event ID starts `0x38b66270` and ends `d38ac554`. The Base receipt’s own log index is **0**. Inside that event, the recorded **source** log index is **2**. [Exact event ID, contract addresses and raw receipts](evidence/public-run.json)
 
 Pause at 0:37 in the film. Open the callback record on Reactscan and match its destination transaction hash to the Base transaction. In Base log 0, the indexed source hash and source log index 2 identify the Ethereum Sepolia quote in the first row.
+
+## Try one lookup on this alert
+
+Open the desk above and keep **USDC/USD** hidden. Run it once with **Zero lookups**, then switch to **One lookup** and run again. The recorded Bitstamp close supplies the missing reference and the model recommends observation. Now hide **Both dollar prices**. For a below-parity quote the policy checks USDC first, leaving USDT unresolved. To see a failed attempt, hide **USDT/USD** and select **Simulate a source outage**. The lookup is used and the model withholds its score.
+
+Select **Make my decision and save the handoff**, choose your action and download the JSON. Compare the chosen source, time, model output and reviewer action. The two exports below came from scripted demonstrations of the real interface. [Volunteer overrides the model](evidence/ai-review/one-lookup-override.json) · [Volunteer requests verification after an outage](evidence/ai-review/one-lookup-outage.json)
 
 ## Make the decision
 

@@ -5,7 +5,7 @@
 Reactive PegPulse
 
 项目简介
-PegPulse 帮助社区财库值班员追溯跨链稳定币报价，判断要马上通知同事、继续观察，还是补充证据。
+给财库值班智能体一次查询机会，再决定一条稳定币报价告警是否值得叫醒接班人。
 
 标签
 Reactive Network, DeFi, Stablecoins, AI, Ethereum, Base。选择平台提供的相近标签。
@@ -27,10 +27,10 @@ GitHub Repo
 https://github.com/sunshineluyao/reactive-builder-camp-2026
 
 Video
-https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4
+https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4
 
 Website
-https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en
+https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=en&view=lookup#lookup
 
 Other · 链上证据
 https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.md
@@ -42,15 +42,17 @@ X / LinkedIn
 如平台要求，在仅组织者可见的字段填写本人会查看的联系方式。对外展示使用 Sunshine。
 
 项目详细介绍
-社区财库值班员看到 1 USDC 只能换到 0.9930 USDT，需要马上叫醒同事吗？PegPulse 把最初的报价、目标链上的告警和独立行情放在一起。值班员可以升级核查、继续观察或请同事补证，并导出理由和下一步，交给接班人。
+社区财库值班员看到 1 USDC 只能换到 0.9930 USDT，现在该叫醒同事吗？PegPulse 把已签名的报价、由此产生的告警和独立行情放在一起。值班员可以把判断、理由和证据交给下一班。
 
-演示用 Ethereum Sepolia 上的测试合约模拟两个报价。Reactive Lasna 上的 ReactiveAlert 监听指定事件并检查阈值。0.9990 在 50 个基点的范围内，0.9930 偏离 70 个基点，触发回调。Base Sepolia 上的 AlertSink 写入一条告警。观众可以沿三笔公开交易回到最初的源交易和源日志序号 2。
+Ethereum Sepolia 上的测试合约发布两笔模拟报价。Reactive Lasna 上的 ReactiveAlert 订阅事件。0.9990 在 50 个基点的阈值内。0.9930 低于平价 70 个基点，触发回调。Base Sepolia 上的 AlertSink 写入一条告警。Base 日志 0 保留源交易哈希和源日志序号 2。预言机提供价格，Reactive 判断事件并请求回调。
 
-值班台在浏览器内先校验证据。签名时缺少独立价格，系统保留告警、暂缓评分。事后用事件前已收盘的两种美元参考价及交易对历史回放，同一个冻结神经网络建议继续观察。最终决定由值班员记录，读回执和导出交接单都无需钱包、签名或 gas。
+在同一笔告警中隐藏一个美元价格，先给智能体零次查询，再允许一次。智能体按规则选择交易所并记录原因。归档回放补回 Bitstamp 的 USDC/USD 收盘价 0.999870 美元，距告警 12 秒。取得两项独立美元价格及交易对历史后，冻结神经网络建议继续观察。若隐藏两种价格，或模拟数据源故障，关键输入仍然缺失时就暂缓评分。原始签名时也暂缓评分，历史行情是事后找回的。
 
-实现采用 Solidity、Foundry、Python 和浏览器 JavaScript。Sunshine 在测试网签署部署、绑定和两次报价。AI 编程工具协助完成代码、测试、文档和视频。团队通过链上回执核对、合约测试、模型复算和历史对照验证实现。
+值班员可以采纳建议、覆写判断或请求补证，再导出理由、查询记录和三笔回执。中英文值班台无需钱包。它支持可复核的归档回放，也可直接查询交易所历史接口。影片中展示的值班选择均为演示示例。
 
-[公开核验页与三笔回执](https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.zh-CN.md)。
+链上路径使用 Solidity 和 Foundry。浏览器 JavaScript 执行取证与神经网络推理，Python 独立核对回执及市场输入。Sunshine 签署了原测试网交易。AI 工具协助编写代码、测试、文档和解说。团队测试了查询成功、失败、额度用尽的情况，并核对三链回执。
+
+[查看三笔交易](https://github.com/sunshineluyao/reactive-builder-camp-2026/blob/main/track3/PROOF.zh-CN.md) · [试用一次查询值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=zh&view=lookup#lookup)
 
 第二屏 · 正式参赛
 创建项目页后，回到活动表单，选择这个项目并正式提交。
@@ -99,13 +101,13 @@ Reactscan 给出 Base 回调交易哈希。Base 日志 0 内记录了最初的 S
 本项目选择赛道 3，此题选填。如需作答：本次源链和 Lasna 区块时间均为 13:38:12 UTC，Base 为 13:38:14 UTC。首尾相差两秒，只代表一次测试网样本，时间戳精度为一秒。
 
 如询问运行系统里的 AI
-Base 告警进入浏览器工作台后，系统检查事件、来源时间与证据完整性。输入充足时，冻结的链下神经网络读取偏离、两项独立美元价格和近期交易对历史，建议升级或继续观察。证据缺失时暂缓评分。由值班员决定并记录下一步。
+Base 记下签名告警后，取证智能体依据缺失的美元参考价和报价偏离方向，按规则最多选择一家交易所。它记录来源、理由、查询时间窗、结果或故障，以及仍缺的证据。取得两种独立美元价格和交易对历史后，冻结神经网络根据四项特征建议观察或升级。证据不足时暂缓评分。财库值班员做最后判断，也可以导出与模型不同的决定。
 
 是否第一次使用 Reactive / 第一次写智能合约
 选填。按个人经历分别回答，或留空。
 
 使用 Reactive 最困难的环节
-最难的是证明三条链上三笔不同哈希的交易对应同一笔报价。我们从 Reactscan 找到 Base 回调哈希，再核对 Base 事件保存的源交易哈希和源日志序号 2。另一个难点是区分签名时缺失的行情和后来找回的历史行情。
+最难的是用三笔不同哈希的交易追溯同一笔报价。Reactscan 给出目标回调哈希，Base 日志 0 保留源交易哈希和源日志序号 2。我们还要区分签名时已有的证据和事后恢复的行情。新的交互把这一点展示给值班员，查询失败也会消耗唯一的额度。
 
 通过什么渠道知道活动
 选填。如果最先通过训练营得知，可填写 Through Reactive Builder Camp。

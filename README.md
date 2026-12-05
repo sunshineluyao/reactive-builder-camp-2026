@@ -4,7 +4,9 @@
 
 **One USDC buys only 0.9930 USDT. If you were on call for a community treasury, would you wake a colleague?** PegPulse lets you trace the quote to an alert, compare independent market prices, and choose whether to escalate, keep monitoring, or request another check. The next volunteer gets your reason, the next check, and the receipts.
 
-**[Watch the on-call treasury demo · 1:37](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [Try the treasury desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en) · [Match the three receipts](track3/PROOF.md)
+**[Watch the on-call treasury demo · 2:12](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4)** · [Try the treasury desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=en&view=lookup#lookup) · [Match the three receipts](track3/PROOF.md)
+
+**Try it with one price missing.** Give the agent zero lookups, then one. It checks Bitstamp for USDC/USD and records why. The $0.999870 close, 12 seconds before the test alert, changes the model’s recommendation from withheld to monitor. A failed request spends the slot. You can leave your own decision for the next shift.
 
 Sunshine · Sunshine Swarm Superintelligence (3S) Lab · Reactive Builder Camp 2026 · Track 3, Reactive Meets AI
 

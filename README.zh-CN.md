@@ -4,7 +4,9 @@
 
 **如果 1 USDC 只能换到 0.9930 USDT，财库值班员现在该通知同事吗？** PegPulse 让值班员沿三笔公开回执找到最初的报价，再核对当时的独立行情，决定升级、继续观察或请求补证。接班人可以看到理由、下次要查什么，以及同一条告警的来路。
 
-**[观看财库值班录屏 · 1 分 37 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [试用中文值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=zh) · [逐笔核对公开回执](track3/PROOF.zh-CN.md)
+**[观看财库值班录屏 · 2 分 12 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4)** · [试用中文值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=zh&view=lookup#lookup) · [逐笔核对公开回执](track3/PROOF.zh-CN.md)
+
+**试试只给一次查询机会。** 隐藏 USDC/USD，先给智能体零次额度，再给一次。它会说明为什么选择 Bitstamp。告警前 12 秒的收盘价为 0.999870 美元，补齐后模型从暂缓评分转为建议观察。若查询失败，额度同样耗尽。最后由你给接班人留下判断。
 
 Sunshine · Sunshine Swarm Superintelligence (3S) Lab · Reactive Builder Camp 2026 · Reactive Meets AI（赛道 3）
 

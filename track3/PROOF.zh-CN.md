@@ -4,7 +4,7 @@
 
 **看到 0.9930 的报价，要通知财库吗？** Base 写入一条告警。签名时没有足够行情，模型暂缓评分。回溯同一时点的真实行情后，模型建议**继续观察**。报价由测试合约模拟，三笔交易均在公开测试网完成。
 
-[观看财库值班录屏 · 1 分 37 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4) · [打开交互值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=zh)
+[观看财库值班录屏 · 2 分 12 秒](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4) · [打开交互值班台](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=zh&view=lookup#lookup)
 
 | 2026 年 11 月 27 日（UTC） | 链上发生了什么 | 回执 |
 |---|---|---|
@@ -15,6 +15,12 @@
 事件 ID 以 `0x38b66270` 开头，以 `d38ac554` 结尾。Base 回执中事件自身的日志序号是 **0**，事件内容记录的**源**日志序号是 **2**。[完整事件 ID、合约地址与原始回执](evidence/public-run.json)
 
 在录像 0:37 暂停。打开 Lasna 回执的回调记录，将其中的目标交易哈希与 Base 回执的交易哈希逐字核对。再看 Base 日志 0，事件内保存的源交易哈希及源日志序号 2 指向表中的 Ethereum Sepolia 报价。
+
+## 给同一条告警一次查询机会
+
+打开上方值班台并隐藏 **USDC/USD**，先用**零次查询**运行，再换成**一次查询**。Bitstamp 的归档收盘价补齐缺失项，模型建议观察。改为**隐藏两个美元价格**，在低于平价的报价下，规则会先查 USDC，留下 USDT 待核查。若要测试故障，隐藏 **USDT/USD** 并勾选**模拟数据源故障**。额度会耗尽，模型继续暂缓评分。
+
+进入交接区，选择自己的行动并下载 JSON。对照所选来源、时间、模型结果和最终判断。下面两份记录来自脚本操作真实界面的演示。[值班员覆写模型建议](evidence/ai-review/one-lookup-override.json) · [故障后请求独立核查](evidence/ai-review/one-lookup-outage.json)
 
 ## 做出判断
 

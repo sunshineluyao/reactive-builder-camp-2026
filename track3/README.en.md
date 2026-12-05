@@ -10,7 +10,7 @@ Sunshine · Sunshine Swarm Superintelligence (3S) Lab
 
 You are on call for a community treasury. A quote says one USDC buys 0.9930 USDT. Should you wake a colleague? The desk lets you inspect the quote, the resulting Base alert, and independent dollar prices, then record a decision for the next shift. A test publisher supplied the two quotes. All three network transactions are public.
 
-**[Watch the on-call treasury demo · 1:37](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [Open the desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/939e224e32dd79ad36a7fa6fd7d89586e6b0a31a/track3/review/index.html?lang=en) · [Three raw receipts](evidence/public-run.json) · [Flowchart](architecture.en.png) · [Captions and recording notes](video/treasury-replay/README.md)
+**[Watch the on-call treasury demo · 2:12](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4)** · [Open the desk](https://rawcdn.githack.com/sunshineluyao/reactive-builder-camp-2026/c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/review/index.html?lang=en&view=lookup#lookup) · [Three raw receipts](evidence/public-run.json) · [Flowchart](architecture.en.png) · [Captions and recording notes](video/one-lookup/README.md)
 
 [November 29 Demo Day presentation and simulated Q&A · 4 min 40 sec](demo-day/README.en.md) · [Editable slides with bilingual speaker notes](demo-day/Reactive-PegPulse-Demo-Day.en.pptx)
 
@@ -21,6 +21,12 @@ Run `python3 scripts/market_evidence.py --live` from this directory to verify al
 To choose your own read-only RPC, pass `--origin-rpc`, `--reactive-rpc` or `--destination-rpc` followed by its URL to the live receipt verifier or market runner. An unavailable public receipt can be retried at a backup provider. A mismatch in the on-chain evidence stops verification.
 
 Members of small community treasuries can inspect the source transaction, Reactive execution and destination callback in a browser without a wallet or gas. Accessible participation and transparent decisions are design goals. [UN target 10.2](https://sdgs.un.org/goals/goal10) · [UN target 16.6](https://sdgs.un.org/goals/goal16)
+
+## How the evidence agent uses its lookup
+
+The visitor hides one or both USD references from the decision policy and sets its allowance to zero or one. The policy sees missing fields and the direction of the signed quote. With both prices missing after a below-parity quote, it checks USDC first. A successful request supplies at most one reference. The model can abstain after a successful lookup if the other reference is still missing. A timeout or simulated outage consumes the allowance once.
+
+The default replay verifies one archived exchange response against its SHA-256 digest. **Historical exchange API** sends one request for the same historical window directly to the selected provider. The browser accepts a traded minute close strictly before the signed alert and at most five minutes old. This budget counts source requests made by the policy during a trial. The public replay bundle also contains the full reference packet for the unmasked comparison. The visitor makes the final decision and can download the model outputs before and after retrieval, the remaining gaps and the signed receipts. [Policy](review/lookup.js) · [Policy tests](tests/lookup.test.js) · [Browser scenarios](tests/review_workflow.py)
 
 ## How Reactive complements price oracles
 

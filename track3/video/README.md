@@ -4,9 +4,9 @@
 
 ## DoraHacks competition film
 
-**[Watch the on-call treasury demo · 1:37](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4)** · [Captions, chapters and receipts](treasury-replay/README.md)
+**[Watch the on-call treasury demo · 2:12](https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@c5d0a4a6c3471abf8fd26e366e34f6e58fb20228/track3/video/one-lookup/PegPulse-One-Lookup.mp4)** · [Captions, chapters and receipts](one-lookup/README.md)
 
-A real browser follows the simulated 0.9930 quote through Lasna and Base, opens independent market evidence and downloads the operator’s handoff. The film has English narration and visible English and Chinese captions.
+At 1:05, hide a dollar price and decide whether to give the agent a lookup. The film shows the archive response, a human override and a source outage in the working interface. It has English narration and visible English and Chinese captions.
 
 ## Earlier walkthrough of the market replay and comparison
 
