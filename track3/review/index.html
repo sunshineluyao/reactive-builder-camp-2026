@@ -13,6 +13,7 @@
   <script defer src="../model/weights.js"></script>
   <script defer src="../model/runtime.js"></script>
   <script defer src="handoff.js"></script>
+  <script defer src="lookup.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -27,7 +28,7 @@
         <h1>Would you wake the treasury team?</h1>
         <p id="desk-quote">You're on call. Check the quote against its receipts and dollar prices, then leave a decision for the next shift.</p>
       </div>
-      <div class="top-actions"><a class="file-button" id="film-link" href="https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/PegPulse-Treasury-Replay.mp4">Watch the 1:37 treasury demo</a> <label class="file-button">Load evidence JSON<input type="file" accept=".json,application/json" id="manifest-input"></label></div>
+      <div class="top-actions"><a class="file-button" id="film-link" href="../video/one-lookup/PegPulse-One-Lookup.mp4">Watch the 2:12 treasury demo</a> <label class="file-button">Load evidence JSON<input type="file" accept=".json,application/json" id="manifest-input"></label></div>
     </header>
     <section class="run-notice" role="status" aria-live="polite"><span class="signal" aria-hidden="true"></span><div><strong id="mode">Checking evidence</strong><p id="verification">Loading the three transaction receipts.</p><button type="button" id="snapshot" hidden>Inspect saved receipts offline</button><button id="live-check" type="button" class="scenario" hidden>Recheck live chain inclusion</button><p id="live-progress" role="status"></p></div></section>
     <div class="metrics" aria-label="Verified alert figures">
@@ -35,6 +36,32 @@
       <div><span class="metric-label">Distance from parity</span><strong id="distance">—</strong><small>Trigger above 0.50%</small></div>
       <div><span class="metric-label">Matched receipts</span><strong id="count">—</strong><small id="queue">Awaiting evidence</small></div>
     </div>
+    <section id="lookup" class="lookup-card" aria-labelledby="lookup-title" hidden>
+      <div class="lookup-controls">
+        <p class="eyebrow">Treasury exercise · archived prices</p>
+        <h2 id="lookup-title">Give the agent one lookup</h2>
+        <p>Hide a dollar price from the agent. Which source will it check before you decide whether to wake the next shift?</p>
+        <div class="lookup-fields">
+          <label for="lookup-mask">Price to hide<select id="lookup-mask">
+            <option value="USDC/USD">USDC/USD · Bitstamp</option><option value="USDT/USD">USDT/USD · Coinbase</option>
+            <option value="both">Both dollar prices</option><option value="neither">Keep both prices</option></select></label>
+          <label for="lookup-limit">Lookup budget<select id="lookup-limit">
+            <option value="1">One lookup</option><option value="0">Zero lookups</option></select></label>
+          <label for="lookup-channel">Read from<select id="lookup-channel"><option value="archive">Verified archive</option>
+            <option value="exchange">Historical exchange API</option></select></label>
+        </div>
+        <label class="outage-control"><input type="checkbox" id="lookup-outage"> <span>Simulate a source outage</span></label>
+        <div class="lookup-buttons"><button class="file-button" type="button" id="lookup-run" disabled>Run the agent</button>
+          <button class="scenario" type="button" id="lookup-new" hidden>New trial</button></div>
+      </div>
+      <div class="lookup-record" aria-live="polite" aria-atomic="true">
+        <div class="lookup-record-head"><h3>Agent decision</h3><span id="lookup-spend"></span></div>
+        <p id="lookup-status">Preparing the archive.</p><p id="lookup-why"></p>
+        <p id="lookup-observation"></p><p id="lookup-result"></p><p id="lookup-missing"></p>
+        <a id="lookup-source" target="_blank" rel="noopener noreferrer" hidden>Original exchange request</a>
+        <a id="lookup-handoff" href="#task-heading" hidden>Make my decision and save the handoff</a>
+      </div>
+    </section>
     <div class="workspace">
       <section class="card trace" id="trace" aria-labelledby="trace-title">
         <header class="section-head"><p class="eyebrow">Transaction evidence</p><h2 id="trace-title">Trace the alert</h2><p>Follow one source event through all three receipts.</p></header>
@@ -46,6 +73,7 @@
         <div class="context-switch"><div class="field-title">Reference context</div>
           <div class="scenario-group" role="group" aria-label="Evidence scenarios">
             <button class="scenario" type="button" data-kind="market" aria-pressed="false" hidden>Archived exchange prices</button>
+            <button class="scenario" type="button" data-kind="lookup" aria-pressed="false" hidden>One-lookup trial</button>
             <button class="scenario" type="button" data-kind="absent" aria-pressed="false" hidden>Evidence at signing</button>
             <button class="scenario" type="button" data-kind="corroborated" aria-pressed="true" disabled>Synthetic · corroborated</button>
             <button class="scenario" type="button" data-kind="pool-only" aria-pressed="false" disabled>Synthetic · pool only</button>
@@ -65,7 +93,7 @@
       </section>
     </div>
     <section class="review-task" aria-labelledby="task-heading" hidden>
-      <div><p class="eyebrow">Treasury reviewer</p><h2 id="task-heading">Record your decision</h2>
+      <div><p class="eyebrow">Treasury reviewer</p><h2 id="task-heading" tabindex="-1">Record your decision</h2>
       <p>Choices are kept separately for each evidence view in this tab. Download your handoff before refreshing or switching languages.</p></div>
       <div class="task-tools"><div class="task-actions" role="group" aria-label="Reviewer actions">
         <button class="scenario" type="button" data-answer="observe" aria-pressed="false">Keep monitoring</button>

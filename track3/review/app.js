@@ -23,6 +23,8 @@
   let importedPacket = null;
   let marketPacket = null;
   let publishedRun = null;
+  let lookupIndex = null;
+  let lookupTrial = null;
   let assessment = null;
   let choice = null;
   let choiceAt = null;
@@ -73,6 +75,13 @@
     importedPacket = null;
     marketPacket = null;
     publishedRun = null;
+    lookupIndex = null;
+    lookupTrial = null;
+    $('lookup').hidden = true;
+    $('lookup-mask').value = 'USDC/USD';
+    $('lookup-limit').value = '1';
+    $('lookup-channel').value = 'archive';
+    $('lookup-outage').checked = false;
     assessment = null;
     decisions.clear();
     reviewRevision = 0;
@@ -82,7 +91,7 @@
     $('live-check').disabled = false;
     $('live-progress').textContent = '';
     $('market-links').hidden = true;
-    for (const kind of ['market','absent']) document.querySelector(`[data-kind="${kind}"]`).hidden = true;
+    for (const kind of ['market','absent','lookup']) document.querySelector(`[data-kind="${kind}"]`).hidden = true;
     $('return-context').hidden = true;
     $('result-type').textContent = text('Queue decision');
     $('snapshot').hidden = true;
@@ -168,18 +177,23 @@
     const alert = active.alert;
     let evidence = null;
     if (kind === 'market') evidence = marketPacket;
+    else if (kind === 'lookup') evidence = lookupTrial.context;
     else if (kind === 'import') evidence = context;
     else if (kind !== 'absent') evidence = ai.demoContext(alert,kind);
     const output = ai.assess(alert,evidence);
     assessment = {output, evidence:handoff.evidenceFor(kind,alert,evidence,output)};
+    if (kind === 'lookup') assessment.evidence.lookup = lookupTrial.audit;
+    const waitingForLookup = kind === 'lookup' && lookupTrial.audit.outcome === 'pending';
+    for (const button of document.querySelectorAll('[data-answer]')) button.disabled = waitingForLookup;
     clearChoice();
-    if (decisions.has(kind)) showChoice(decisions.get(kind),true);
+    if (decisions.has(kind) && !waitingForLookup) showChoice(decisions.get(kind),true);
     const syntheticReplay = ['corroborated','pool-only','missing'].includes(kind);
     $('return-context').hidden = !syntheticReplay || (currentMode === 'local' && !importedPacket) || Boolean(marketPacket && !importedPacket);
     $('return-context').textContent = text(importedPacket ? 'Return to imported context' : 'Return to alert evidence');
-    $('result-type').textContent = text(kind === 'market' ? 'Retrospective model decision' : syntheticReplay && currentMode !== 'local' ? 'Replay decision · synthetic context' : 'Queue decision');
+    $('result-type').textContent = text(kind === 'lookup' ? 'Model decision for this trial' : kind === 'market' ? 'Retrospective model decision' : syntheticReplay && currentMode !== 'local' ? 'Replay decision · synthetic context' : 'Queue decision');
     $('source-kind').textContent = text(kind === 'absent'
       ? 'No external reference packet supplied. Import one to assess the observed alert or select a synthetic replay.'
+      : kind === 'lookup' ? 'One-lookup replay · only the visible and recovered references reach the model.'
       : kind === 'market' ? 'Archived market data · closed before the signed quote and retrieved afterward.'
       : kind === 'import' ? 'Imported packet · author declares ' + output.provenance + ' inputs.'
       : 'Synthetic reference packet · illustrative USD quotes and pair history.');
@@ -200,6 +214,101 @@
     showInputs(alert,assessment.evidence);
     $('context-data').textContent = JSON.stringify({alert,context:evidence,output},null,2);
   }
+  const lookupOutcomes = {
+    ready:'The agent has not made a request.',
+    pending:'Reading the selected price source…',
+    recovered:'Recovered a traded minute close.',
+    no_budget:'No request was permitted.',
+    no_lookup_needed:'The available evidence already supports a decision.',
+    simulated_outage:'Simulated outage. The selected source returned no observation.',
+    source_unavailable:'The source could not be reached. Its price remains missing.',
+    invalid_index:'The archive does not match this alert.',
+    invalid_archive:'The selected response could not be validated.',
+    checksum_mismatch:'The response failed its checksum.',
+    no_eligible_close:'No eligible traded close in the five minutes before the alert.'
+  };
+  function renderLookup() {
+    const audit = lookupTrial.audit;
+    $('lookup-run').disabled = audit.outcome !== 'ready';
+    $('lookup-new').hidden = audit.outcome === 'ready';
+    $('lookup-spend').textContent = text('Lookups used: {0} / {1}'.replace('{0}',audit.used).replace('{1}',audit.budget));
+    const request = audit.request;
+    $('lookup-status').textContent = request ? request.venue + ' · ' + request.pair : text('Evidence before the lookup');
+    $('lookup-why').textContent = request ? text(request.reason) : '';
+    const observation = request?.observation;
+    const closed = observation ? '$' + (observation.usdMicros / 1e6).toFixed(6) + ' · ' + observation.observedAtUtc : '';
+    $('lookup-observation').textContent = [text(lookupOutcomes[audit.outcome]), closed].filter(Boolean).join(' ');
+    const labels = {insufficient:'Score withheld',observe:'Continue observation',escalate:'Escalate review'};
+    $('lookup-result').textContent = text('Model decision') + ' · ' + text(labels[audit.before.decision]) +
+      (audit.outcome === 'ready' || audit.outcome === 'pending' ? '' : ' → ' + text(labels[audit.after.decision]));
+    $('lookup-missing').textContent = audit.unresolved.length ?
+      text('Still needed: {0}'.replace('{0}',audit.unresolved.join(' + '))) : '';
+    $('lookup-source').hidden = !request;
+    if (request) $('lookup-source').href = request.url;
+    else $('lookup-source').removeAttribute('href');
+    $('lookup-handoff').hidden = audit.outcome === 'pending' || audit.outcome === 'ready';
+  }
+  function newLookup(select = true) {
+    if (!active || !marketPacket || !lookupIndex) return;
+    lookupTrial = window.PegPulseLookup.create(active.alert,marketPacket,$('lookup-mask').value,
+      Number($('lookup-limit').value),$('lookup-outage').checked,$('lookup-channel').value);
+    decisions.delete('lookup');
+    renderLookup();
+    if (select) { ++reviewRevision; assess('lookup'); }
+  }
+  async function enableLookup(current, select) {
+    try {
+      const response = await fetch('../evidence/market/lookup/index.json');
+      if (!response.ok) throw Error();
+      const index = await response.json();
+      if (current !== epoch) return;
+      if (!window.PegPulseLookup.validIndex(index,active.alert)) throw Error();
+      lookupIndex = index;
+      $('lookup').hidden = false;
+      document.querySelector('[data-kind="lookup"]').hidden = false;
+      newLookup(false);
+      if (select && reviewRevision === 0) {
+        assess('lookup');
+        if (location.hash === '#lookup') $('lookup').scrollIntoView();
+      }
+    } catch {
+      if (current === epoch) {
+        $('lookup').hidden = false;
+        $('lookup-run').disabled = true;
+        $('lookup-new').hidden = true;
+        $('lookup-status').textContent = text('The exchange archive for this alert is unavailable.');
+        for (const id of ['lookup-spend','lookup-why','lookup-observation','lookup-result','lookup-missing']) $(id).textContent = '';
+        $('lookup-source').hidden = true; $('lookup-handoff').hidden = true;
+      }
+    }
+  }
+  for (const id of ['lookup-mask','lookup-limit','lookup-channel','lookup-outage']) $(id).addEventListener('change',() => newLookup());
+  $('lookup-new').addEventListener('click',() => newLookup());
+  $('lookup-run').addEventListener('click',async () => {
+    const trial = lookupTrial;
+    if (!trial || trial.audit.outcome !== 'ready') return;
+    ++reviewRevision;
+    decisions.delete('lookup');
+    const work = window.PegPulseLookup.run(trial,lookupIndex,async (target, archive) => {
+      const url = archive ? '../evidence/market/lookup/' + target : target;
+      const response = await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
+        redirect:'error',signal:AbortSignal.timeout(8000)});
+      if (!response.ok) throw Error('source_unavailable');
+      return response.text();
+    });
+    renderLookup();
+    assess('lookup');
+    await work;
+    if (trial !== lookupTrial) return;
+    renderLookup();
+    if (assessment?.evidence.kind === 'lookup') assess('lookup');
+  });
+  $('lookup-handoff').addEventListener('click',() => {
+    if (!lookupTrial) return;
+    ++reviewRevision;
+    assess('lookup');
+    $('task-heading').focus();
+  });
   function accept(result, mode) {
     active = result;
     currentMode = mode;
@@ -275,6 +384,7 @@
           marketPacket = packet;
           document.querySelector('[data-kind="market"]').hidden = false;
           if (beforeMarketLoad === reviewRevision) assess('market');
+          await enableLookup(current,new URLSearchParams(location.search).get('view') === 'lookup' || location.hash === '#lookup');
         } catch (error) {
           if (current === epoch) $('context-error').textContent = text('Archived market evidence could not be validated.');
         }

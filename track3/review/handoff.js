@@ -4,7 +4,7 @@
   'use strict';
   const model = typeof module === 'object' && module.exports ? require('../model/runtime.js') : root.StablecoinAI;
   const contexts = {
-    absent: 'Evidence at signing', market: 'Archived exchange prices',
+    absent: 'Evidence at signing', market: 'Archived exchange prices', lookup: 'One-lookup trial',
     corroborated: 'Synthetic · corroborated', 'pool-only': 'Synthetic · pool only',
     missing: 'Synthetic · missing price', import: 'Imported evidence'
   };

@@ -1,0 +1,14 @@
+{
+  "alertId": "0x38b66270063a8a1180e269f0b633a2e3ed599d9e4f1fd370994c1f4ed38ac554",
+  "asOf": 1795786692,
+  "sources": {
+    "USDC/USD": {
+      "url": "https://www.bitstamp.net/api/v2/ohlc/usdcusd/?step=60&limit=15&end=1795786620",
+      "sha256": "e2dee9943b272ab38b7b6b295675d01589199b7ae65b9ba8bb28fc90d473ad46"
+    },
+    "USDT/USD": {
+      "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?start=2026-11-27T13:23:00Z&end=2026-11-27T13:37:00Z&granularity=60",
+      "sha256": "d70e8904330b34f96f8421ace23e31876b256b4ca2a1adef74f10a1a3ac39df0"
+    }
+  }
+}

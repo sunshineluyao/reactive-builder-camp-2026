@@ -20,3 +20,12 @@
 @media(min-width:521px){.page-head>.top-actions{flex-shrink:0;max-width:32%}}
 @media print{.decision-note textarea,.decision-note label{display:none}.print-reason:has(#print-note:not(:empty)){display:block;margin-top:.6rem}#print-note{white-space:pre-wrap;overflow-wrap:anywhere}}
 @media(max-width:370px){.mast-inner{height:auto;min-height:53px;flex-wrap:wrap;padding-block:6px;gap:4px 8px}}
+
+.lookup-card{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2.5rem);margin:1.2rem 0;padding:clamp(1rem,2.4vw,1.8rem);background:#fff;border:1px solid #b8cfbf;border-radius:12px;scroll-margin-top:12px}
+.lookup-controls h2{margin:.2rem 0;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.15}.lookup-controls>p:not(.eyebrow){max-width:52ch;margin:.45rem 0 .85rem;color:var(--muted)}
+.lookup-fields{display:flex;gap:.8rem;flex-wrap:wrap}.lookup-fields label{display:grid;gap:.15rem;font-size:.82rem;font-weight:650}.lookup-fields select{min-height:38px;max-width:100%;font:inherit;color:var(--ink);padding:.3rem .45rem;border:1px solid #91ab9e;border-radius:5px;background:#fff}
+.outage-control{display:flex;align-items:center;gap:.4rem;margin:.65rem 0;font-size:.9rem;cursor:pointer}.outage-control input{width:16px;height:16px;accent-color:#145c50}
+.lookup-buttons{display:flex;align-items:center;gap:.6rem}.lookup-buttons button{margin:0}.lookup-card :focus-visible{outline:3px solid #7251a9;outline-offset:3px}
+.lookup-record{align-self:stretch;min-width:0;background:#eff5f2;border-left:3px solid #448671;border-radius:4px;padding:1rem 1.15rem;overflow-wrap:anywhere}.lookup-record-head{display:flex;gap:.5rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.lookup-record-head h3{margin:0;font-size:1.05rem}.lookup-record-head span{font:600 .8rem var(--mono);color:#305c4a}.lookup-record p{margin:.45rem 0;font-size:.94rem}.lookup-record p:empty{display:none}#lookup-status,#lookup-result{font-weight:650}.lookup-record a{display:block;width:fit-content;margin-top:.35rem;font-size:.87rem}
+@media(max-width:740px){.lookup-card{grid-template-columns:1fr}.lookup-record{padding:.8rem}.lookup-fields{gap:.6rem}}
+@media print{.lookup-card{display:none}.lookup-card:has(~ .workspace [data-kind="lookup"][aria-pressed="true"]){display:block}.lookup-card .lookup-controls,.lookup-card a{display:none}}

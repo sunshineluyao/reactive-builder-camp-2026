@@ -1,0 +1,124 @@
+{
+  "schema": "pegpulse-review-handoff/v1",
+  "language": "en",
+  "exportedAtUtc": "2026-12-05T07:12:09.630Z",
+  "alert": {
+    "evidenceId": "0x38b66270063a8a1180e269f0b633a2e3ed599d9e4f1fd370994c1f4ed38ac554",
+    "priceBps": 9930,
+    "observedAt": 1795786692,
+    "observedAtUtc": "2026-11-27T13:38:12Z",
+    "pair": "USDC/USDT"
+  },
+  "receipts": {
+    "verificationAtExport": "offline-public-snapshot",
+    "legs": {
+      "origin": {
+        "chainId": 11155111,
+        "address": "0x738f50d330f3dab04e88c3e30127d2a749b10940",
+        "txHash": "0xd97a9579a96a20c9868dd7f759079975e2ff1603eb903e42d3fd5ddfbbcc6604",
+        "logIndex": 2,
+        "blockNumber": 12223653,
+        "blockHash": "0x602baf4670b0f0854b74a249d8511e3006a2e37fb3d6cc8de66fecff90a53f52"
+      },
+      "reactive": {
+        "chainId": 5318007,
+        "address": "0x738f50d330f3dab04e88c3e30127d2a749b10940",
+        "txHash": "0x63639779506a135ff8cba06c4d8aff5230d029aed5dc781f8f902868f54e8d27",
+        "logIndex": 2,
+        "blockNumber": 9380141,
+        "blockHash": "0xf0ad6be5a764d249c5df59166c7722c68f9b47b627a7ffbb66b8640a59ad1c92"
+      },
+      "destination": {
+        "chainId": 84532,
+        "address": "0xdd5f43ab0c047014cd3ba70ddb9004f8c2f5e12e",
+        "txHash": "0x5e2a48caaf7ab64dd3f25c4f4b804cf30d09aabc6f885efb44033b91ce3ce602",
+        "logIndex": 0,
+        "blockNumber": 64324126,
+        "blockHash": "0x8b768fff4735f0d6767d8f58a647b85b822180b1b6c3167f6b268273ffbe7c30"
+      }
+    }
+  },
+  "evidence": {
+    "kind": "lookup",
+    "provenance": "observed",
+    "packetStatus": "missing_reference",
+    "references": [
+      {
+        "pair": "USDC/USD",
+        "usdMicros": 999870,
+        "source": "https://www.bitstamp.net/api/v2/ohlc/usdcusd/?step=60&limit=15&end=1795786620",
+        "observedAtUtc": "2026-11-27T13:38:00Z",
+        "ageSeconds": 12,
+        "status": "available"
+      },
+      {
+        "pair": "USDT/USD",
+        "usdMicros": null,
+        "source": null,
+        "observedAtUtc": null,
+        "ageSeconds": null,
+        "status": "missing"
+      }
+    ],
+    "pairHistory": {
+      "count": 15,
+      "latestCloseUtc": "2026-11-27T13:38:00Z",
+      "latestAgeSeconds": 12,
+      "latestSource": "https://data-api.binance.vision/api/v3/klines?symbol=USDCUSDT&interval=1m&startTime=1795785780000&endTime=1795786679999&limit=15"
+    },
+    "lookup": {
+      "policy": "pegpulse-one-lookup/v1",
+      "sourceMode": "archived-exchange-replay",
+      "hidden": [
+        "USDT/USD"
+      ],
+      "budget": 1,
+      "used": 1,
+      "simulateOutage": true,
+      "outcome": "simulated_outage",
+      "request": {
+        "pair": "USDT/USD",
+        "venue": "Coinbase",
+        "reasonCode": "only",
+        "reason": "This is the missing dollar price needed to compare the two assets.",
+        "url": "https://api.exchange.coinbase.com/products/USDT-USD/candles?start=2026-11-27T13:23:00Z&end=2026-11-27T13:37:00Z&granularity=60",
+        "archiveFile": "coinbase-usdt-usd.json",
+        "expectedSha256": "d70e8904330b34f96f8421ace23e31876b256b4ca2a1adef74f10a1a3ac39df0",
+        "responseSha256": null,
+        "verifiedSha256": null,
+        "observation": null
+      },
+      "before": {
+        "decision": "insufficient",
+        "reasonCode": "missing_reference",
+        "inferenceRan": false,
+        "score": null
+      },
+      "after": {
+        "decision": "insufficient",
+        "reasonCode": "missing_reference",
+        "inferenceRan": false,
+        "score": null
+      },
+      "unresolved": [
+        "USDT/USD"
+      ]
+    }
+  },
+  "model": {
+    "version": "sc-triage-mlp-v1",
+    "decision": "insufficient",
+    "reasonCode": "missing_reference",
+    "runtimeReasonCode": "missing_reference",
+    "inferenceRan": false,
+    "priorityScore": null,
+    "scoreIsCalibratedProbability": false
+  },
+  "reviewer": {
+    "action": "verify",
+    "rationale": "Check an independent USDT/USD trade after the source outage before alerting the next shift.",
+    "decidedAtUtc": "2026-12-05T07:12:09.597Z",
+    "comparison": "abstained",
+    "nextCheck": "Obtain traded dollar prices for USDT/USD, with source links and closes within the five minutes ending at the alert."
+  }
+}

@@ -20,9 +20,7 @@ TRACK = Path(__file__).resolve().parents[1]
 PACKET = json.loads((TRACK / "evidence/market/public-context.json").read_text())
 RUN = json.loads((TRACK / "evidence/market/public-assessment.json").read_text())
 PUBLIC_RUN = json.loads((TRACK / "evidence/public-run.json").read_text())
-FILM = ("https://cdn.jsdelivr.net/gh/sunshineluyao/reactive-builder-camp-2026"
-        "@ec11cc87102343a63a666d7f7fc7870005bdb47d/track3/video/treasury-replay/"
-        "PegPulse-Treasury-Replay.mp4")
+FILM = "../video/one-lookup/PegPulse-One-Lookup.mp4"
 
 
 class QuietHTTP(SimpleHTTPRequestHandler):
@@ -239,7 +237,7 @@ class ReviewWorkflow(unittest.TestCase):
                 self.assertTrue(prompt.evaluate("e => e.getBoundingClientRect().bottom < innerHeight"))
                 film = self.page.locator("#film-link")
                 self.assertEqual(film.get_attribute("href"), FILM)
-                self.assertIn("1:37" if lang == "en" else "1 分 37 秒", film.inner_text())
+                self.assertIn("2:12" if lang == "en" else "2 分 12 秒", film.inner_text())
                 self.assertTrue(
                     self.page.evaluate(
                         "document.documentElement.scrollWidth <= innerWidth"
@@ -253,6 +251,93 @@ class ReviewWorkflow(unittest.TestCase):
                     self.page.locator("#print-note").inner_text(), rationale
                 )
                 self.assertFalse(self.page.locator("#review-note").is_visible())
+
+    def test_one_lookup_success_override_and_export(self):
+        reads = []
+        self.page.on("request",lambda req: reads.append(req.url) if "/lookup/" in req.url else None)
+        self.page.goto(self.origin + "/review/index.html?lang=en&view=lookup#lookup")
+        self.page.locator('[data-kind="lookup"][aria-pressed="true"]').wait_for()
+        self.assertIn("Score withheld",self.page.locator("#lookup-result").inner_text())
+        self.page.locator("#lookup-run").click()
+        self.page.locator("#lookup-result").filter(has_text="Continue observation").wait_for()
+        self.assertTrue(self.page.locator("#lookup-run").is_disabled())
+        self.assertEqual([r.rsplit("/",1)[1] for r in reads],["index.json","bitstamp-usdc-usd.json"])
+        self.page.locator("#lookup-handoff").click()
+        self.choose("escalate")
+        self.page.locator("#review-note").fill("Our second volunteer should review this event.")
+        result=self.download()
+        audit=result["evidence"]["lookup"]
+        self.assertEqual(audit["request"]["observation"]["usdMicros"],999870)
+        self.assertEqual(audit["after"]["decision"],"observe")
+        self.assertEqual(result["reviewer"]["comparison"],"overrides")
+        self.assertEqual(len(result["receipts"]["legs"]),3)
+        self.switch("market")
+        self.assertFalse(self.page.locator("#recorded-choice").is_visible())
+        self.switch("lookup")
+        self.assertIn("second volunteer",self.page.locator("#review-note").input_value())
+
+    def test_one_lookup_zero_budget_failure_and_two_missing_in_chinese(self):
+        self.page.set_viewport_size({"width":320,"height":820})
+        self.load("zh")
+        self.page.locator("#lookup-run").wait_for()
+        self.page.locator("#lookup-mask").select_option("both")
+        self.page.locator("#lookup-limit").select_option("0")
+        self.page.locator("#lookup-run").click()
+        self.assertIn("未获查询额度",self.page.locator("#lookup-observation").inner_text())
+        self.page.locator("#lookup-limit").select_option("1")
+        self.page.locator("#lookup-run").click()
+        self.page.locator("#lookup-missing").filter(has_text="仍需核查：USDT/USD").wait_for()
+        self.assertIn("先核查 USDC",self.page.locator("#lookup-why").inner_text())
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        self.page.locator("#lookup-mask").select_option("USDT/USD")
+        self.page.locator("#lookup-outage").check()
+        self.page.locator("#lookup-run").click()
+        self.assertIn("模拟数据源故障",self.page.locator("#lookup-observation").inner_text())
+        self.choose("verify")
+        out=self.download()
+        self.assertEqual(out["evidence"]["lookup"]["used"],1)
+        self.assertEqual(out["evidence"]["lookup"]["request"]["venue"],"Coinbase")
+        self.assertIsNone(out["model"]["priorityScore"])
+        self.assertIn("USDT/USD",out["reviewer"]["nextCheck"])
+
+    def test_direct_source_failure_does_not_fall_back_to_an_extra_read(self):
+        self.load()
+        self.page.locator("#lookup-run").wait_for()
+        requests=[]
+        def reject(route):
+            requests.append(route.request.url)
+            route.fulfill(status=503, content_type="application/json", body="{}",
+                          headers={"Access-Control-Allow-Origin":"*"})
+        self.page.route("https://www.bitstamp.net/api/v2/ohlc/**",reject)
+        self.page.locator("#lookup-channel").select_option("exchange")
+        self.page.locator("#lookup-run").click()
+        self.page.locator("#lookup-observation").filter(has_text="could not be reached").wait_for()
+        self.assertEqual(requests,[PACKET["references"]["USDC/USD"]["source"]])
+        self.choose("verify")
+        out=self.download()["evidence"]["lookup"]
+        self.assertEqual((out["sourceMode"],out["used"]),("historical-exchange-api",1))
+        self.assertIsNone(out["request"]["observation"])
+
+    def test_new_trial_ignores_an_older_response(self):
+        self.load()
+        self.page.locator("#lookup-run").wait_for()
+        self.page.evaluate("""() => {const original=window.fetch; window.fetch=async (...args)=>{
+            const response=await original(...args);
+            if (String(args[0]).endsWith("bitstamp-usdc-usd.json")) {
+                await new Promise(resolve=>{window.finishFirst=resolve;});
+            }
+            return response;
+        };}""")
+        self.page.locator("#lookup-run").click()
+        self.page.wait_for_function("typeof window.finishFirst === 'function'")
+        self.page.locator("#lookup-mask").select_option("USDT/USD")
+        self.page.locator("#lookup-run").click()
+        self.page.locator("#lookup-result").filter(has_text="Continue observation").wait_for()
+        self.page.evaluate("window.finishFirst()")
+        self.choose("observe")
+        out=self.download()["evidence"]["lookup"]
+        self.assertEqual(out["request"]["pair"],"USDT/USD")
+        self.assertEqual(out["request"]["observation"]["usdMicros"],998720)
 
     def test_live_recheck_retries_only_unavailable_providers(self):
         for fault, success in [("null receipt", True), ("null block", True),

@@ -127,6 +127,24 @@ def output(path, value, refresh):
         raise ValueError(f"Reproduction mismatch in {path.name}")
 
 
+def lookup_archive(alert, records, refresh):
+    """Publish independent response files so a one-read trial can retrieve just one source."""
+    directory = EVIDENCE / "lookup"
+    if refresh:
+        directory.mkdir(exist_ok=True)
+    index = {"alertId": alert["evidenceId"], "asOf": alert["observedAt"], "sources": {}}
+    for pair, name in [("USDC/USD", "bitstamp-usdc-usd.json"), ("USDT/USD", "coinbase-usdt-usd.json")]:
+        record = records[pair]
+        body = json_bytes(record["body"])
+        path = directory / name
+        if refresh:
+            path.write_bytes(body)
+        elif path.read_bytes() != body:
+            raise ValueError(f"One-lookup archive mismatch in {name}")
+        index["sources"][pair] = {"url": record["url"], "sha256": record["sha256"]}
+    output(directory / "index.json", index, refresh)
+
+
 def event_replay(refresh=False, live=False, manifest=None, *, endpoints=None):
     proof, _ = verify_run(
         json.loads((manifest or (EVIDENCE.parent / "public-run.json")).read_text()),
@@ -192,6 +210,7 @@ def event_replay(refresh=False, live=False, manifest=None, *, endpoints=None):
             "sourceResponseSha256": report["sourceResponseSha256"],
         }
     output(path, records, refresh)
+    lookup_archive(alert, records, refresh)
     output(EVIDENCE / "public-context.json", packet, refresh)
     output(EVIDENCE / "public-assessment.json", report, refresh)
     return report

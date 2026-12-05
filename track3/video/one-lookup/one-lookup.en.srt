@@ -1,0 +1,63 @@
+1
+00:00:00,250 --> 00:00:07,585
+You’re on call for a community treasury. One USDC buys only 0.9930 USDT.
+
+2
+00:00:07,755 --> 00:00:09,053
+Do you wake someone up?
+
+3
+00:00:09,603 --> 00:00:16,740
+A test publisher sent two quotes. The first, 0.9990, stayed inside the band.
+
+4
+00:00:17,290 --> 00:00:23,847
+The second quote fell 70 basis points below parity. Here is its signed transaction.
+
+5
+00:00:24,397 --> 00:00:29,236
+An oracle supplies a price. Here, the test publisher plays that role.
+
+6
+00:00:29,406 --> 00:00:36,788
+Reactive subscribes to the events. The rule runs on Lasna and requests a callback on Base.
+
+7
+00:00:37,338 --> 00:00:43,848
+Base recorded one alert. Open its transaction logs to see which quote caused it.
+
+8
+00:00:45,348 --> 00:00:53,879
+The callback has its own hash. Its log points back to the original source hash and log 2.
+
+9
+00:00:55,379 --> 00:01:04,409
+Did the coin actually lose its peg? At signing, both dollar prices were missing. The model withheld its score.
+
+10
+00:01:04,950 --> 00:01:14,600
+Hide the USDC dollar price. With a budget of zero, the agent cannot check it. The missing price stays visible.
+
+11
+00:01:14,950 --> 00:01:26,600
+Give the agent one lookup. It chooses Bitstamp and finds a USDC trade close twelve seconds before the signed alert.
+
+12
+00:01:26,950 --> 00:01:36,600
+The model recommends monitoring. I can still escalate and tell the next volunteer why.
+
+13
+00:01:36,950 --> 00:01:47,600
+Hide both dollar prices. For this below-parity quote, the agent checks USDC first. One lookup leaves the Tether price unresolved.
+
+14
+00:01:47,950 --> 00:01:58,600
+Now hide the Tether price and simulate a source outage. The Coinbase attempt uses the slot. The model withholds its score.
+
+15
+00:01:58,950 --> 00:02:06,600
+I request independent verification. The downloaded handoff includes my reason, the attempted lookup and all three receipts.
+
+16
+00:02:06,950 --> 00:02:11,850
+Try the same alert and compare your decision.
